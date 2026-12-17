@@ -3,7 +3,7 @@ import retreatMap from '../assets/retreat-map.svg?raw';
 import type { ReactNode } from 'react';
 import { ArrowUpRight, Plus, X } from 'lucide-react';
 import caliLogo from '../components/images/CALI@2x.webp';
-import { retreat, retreatStops, RETREAT_PATH, MOUNTAIN_WAITLIST_URL, SNEH_RETREATS } from '../data/goaRetreat';
+import { retreat, retreatStops, RETREAT_PATH, MOUNTAIN_WAITLIST_URL, SNEH_RETREATS, RETREAT_MOMENTS } from '../data/goaRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { trackPixelEvent } from '../lib/metaPixel';
@@ -241,6 +241,27 @@ export default function GoaRetreat() {
             </section>
 
             {/* 4-DAY MAP: the whole retreat at a glance, right after the cover */}
+            {/* MOMENTS: real photos from the retreat */}
+            <section className="px-4 md:px-6 pt-14 md:pt-20" id="moments" aria-label="Moments from the retreat">
+                <div className="max-w-6xl mx-auto">
+                    <SectionHead kicker="10 – 13 Dec 2026" title="Moments from Goa" />
+                    <div className="mt-8 columns-2 md:columns-3 gap-2 md:gap-3 [&>*]:mb-2 md:[&>*]:mb-3">
+                        {RETREAT_MOMENTS.map(m => (
+                            <img
+                                key={m.src}
+                                src={m.src}
+                                alt={m.alt}
+                                width={sizeOf(m.src)[0]}
+                                height={sizeOf(m.src)[1]}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-auto rounded-xl break-inside-avoid"
+                            />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             <section className="px-6 pt-14 md:pt-20" id="four-days" aria-label="Your 4 days at a glance">
                 <div className="max-w-5xl mx-auto">
                     <SectionHead kicker="Day 1 to Day 4" title="Your 4 days at a glance" />
