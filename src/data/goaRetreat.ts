@@ -132,7 +132,7 @@ export const retreat = {
             teaches: ['Cacao ceremony', 'Ecstatic dance night']
         }
     ] as Facilitator[],
-    team: { title: 'The CLI team', text: 'On the ground for all four days, so you can switch off completely.' },
+    team: { title: 'The CLI team', text: 'On the ground for all four days, so everyone could switch off completely.' },
     audience: [
         { title: 'First timers', caption: 'No experience needed' },
         { title: 'Regular trainees', caption: 'Chasing new skills' },
@@ -258,11 +258,24 @@ export const retreat = {
 // Sneh Retreats is the retreats brand. "Strength & Stillness" (Goa, Dec 2026)
 // was its first retreat and is now complete; the next one is in the mountains.
 export const SNEH_RETREATS = 'Sneh Retreats';
+/** Brand page: upcoming retreat, past retreats (one small box each) and custom retreats. */
+export const SNEH_PATH = '/sneh-retreats';
 export const RETREAT_COMPLETED = true;
 
 export const MOUNTAIN_WAITLIST_URL = `https://api.whatsapp.com/send?phone=918826762234&text=${encodeURIComponent(
     "Hi! I'd like early access to the upcoming Sneh Retreats mountain retreat. Please share the details when they're out."
 )}`;
+
+export const CUSTOM_RETREAT_URL = `https://api.whatsapp.com/send?phone=918826762234&text=${encodeURIComponent(
+    "Hi! I'd like to book a consultation to plan a custom retreat with Sneh Retreats."
+)}`;
+
+/** Retreats we plan on request, shown on the Sneh Retreats page. */
+export const CUSTOM_RETREATS = [
+    { title: 'Private', text: 'For you and your friends, at your own pace.' },
+    { title: 'Corporate', text: 'For your office or team, away from the desk.' },
+    { title: 'Family', text: 'For all ages, with time to simply be together.' }
+];
 
 // Real photos from the retreat (10–13 Dec 2026), enhanced for the web.
 const R = '/images/goa/retreat-2026';
