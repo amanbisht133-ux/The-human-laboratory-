@@ -114,6 +114,12 @@ Defined in `src/index.css`. Use these rather than hard-coding colours.
 
 Shared components in `CaliLab.tsx`: `SectionHeading`, `Accordion`, `FeatureCard`, `CheckList`, `BatchBadge`, `SlotList`. A body-wide film-grain overlay is in `body::after`. The skills ticker under the hero reads from `SKILLS`.
 
+## 4a. Sneh Retreats (updated 2026-12-17)
+
+- **Sneh Retreats** is the retreats brand. "Strength & Stillness" was the name of its first retreat (Goa, 10–13 Dec 2026), not the company. That retreat is complete.
+- The home-page popup was removed (`GoaRetreatPopup.tsx` deleted). The home "Beyond The Lab" section (`RetreatSpotlight.tsx`) now shows **Up next: Into the Mountains** (Get early access → WhatsApp, `MOUNTAIN_WAITLIST_URL`) and a **Just wrapped** card for Strength & Stillness with a photo mosaic, linking to `/goa-retreat`.
+- `/goa-retreat` is now a recap: no Tally register button, pricing or booking section; every CTA points to the mountains waitlist. Nav label is "Sneh Retreats".
+
 ## 4b. Goa retreat ("Strength & Stillness", 10–13 Dec 2026)
 
 - **Page:** `/goa-retreat` → `src/pages/GoaRetreat.tsx`, built from the brochure `Strength-and-Stillness-Brochure-v2.pdf`. The main information is up front: cover, a short intro, six experience cards (tap one for its description) and pricing with the reserve CTA (**Register now** → Tally form `https://tally.so/r/dbWe7o`, `RETREAT_REGISTER_URL`, plus **Ask on WhatsApp**). Everything else is in the "Everything you need to know" accordions: the journey (day tabs), the stay, the guides, booking and cancellation, the full invitation, and the community collage.

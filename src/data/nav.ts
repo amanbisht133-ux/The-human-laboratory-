@@ -7,7 +7,7 @@ export const navLinks = [
     { to: '/about', label: 'About' },
     { to: '/blog', label: 'Blog' },
     { to: '/contact', label: 'Contact' },
-    { to: '/goa-retreat', label: 'Goa Retreat' },
+    { to: '/goa-retreat', label: 'Sneh Retreats' },
     { to: '/yog-lab', label: 'The Yog Lab' },
 ];
 

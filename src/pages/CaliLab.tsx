@@ -12,7 +12,6 @@ import { useReveal } from '../hooks/useReveal';
 import FaqList from '../components/FaqList';
 import { homeFaqs } from '../data/faqs';
 import { business } from '../data/business';
-import GoaRetreatPopup from '../components/GoaRetreatPopup';
 import RetreatSpotlight from '../components/RetreatSpotlight';
 import { trackPixelEvent } from '../lib/metaPixel';
 import { PRICING_TIERS, WEEKEND_ONE_HOUR_MONTHLY, WEEKEND_ONE_HOUR_SLOTS, BATCH_TIMINGS, WEEKLY_SCHEDULE, MEMBERSHIP_PLANS } from '../data/programs';
@@ -758,8 +757,6 @@ export default function CaliLab() {
                     </div>
                 </section>
             </div>
-
-            <GoaRetreatPopup />
 
             {/* BOOKING MODAL */}
             {

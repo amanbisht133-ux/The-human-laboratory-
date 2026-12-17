@@ -1,82 +1,99 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, MapPin, Waves } from 'lucide-react';
-import { retreat, RETREAT_PATH } from '../data/goaRetreat';
+import { ArrowRight, ArrowUpRight, Mountain } from 'lucide-react';
+import { retreat, RETREAT_PATH, MOUNTAIN_WAITLIST_URL, SNEH_RETREATS } from '../data/goaRetreat';
+import { trackPixelEvent } from '../lib/metaPixel';
 
-/** Home-page "Activities" section featuring the upcoming Goa retreat. */
+const GOA = '/images/goa';
+// Moments from Strength & Stillness, our Goa retreat
+const GOA_PHOTOS = [
+    { src: `${GOA}/cover.webp`, alt: 'Retreat group on the beach', className: 'col-span-2 row-span-2', pos: 'object-[50%_72%]' },
+    { src: `${GOA}/move.webp`, alt: 'Calisthenics session by the sea', className: '', pos: 'object-center' },
+    { src: `${GOA}/breathe.webp`, alt: 'Yoga and breathwork', className: '', pos: 'object-center' },
+    { src: `${GOA}/celebrate.webp`, alt: 'Music jam in the evening', className: '', pos: 'object-center' },
+    { src: `${GOA}/handstand.webp`, alt: 'Handstand practice', className: '', pos: 'object-center' }
+];
+
+/** Home-page "Beyond The Lab" section: Sneh Retreats, next retreat + the one just finished. */
 export default function RetreatSpotlight() {
     return (
         <section className="relative py-16 md:py-24 px-4 md:px-6 section-glow overflow-hidden" id="activities">
             <div className="max-w-6xl mx-auto">
-                <div className="text-center mb-12 md:mb-14 reveal">
-                    <span className="eyebrow">Upcoming Activity</span>
+                <div className="text-center mb-10 md:mb-14 reveal">
+                    <span className="eyebrow">{SNEH_RETREATS}</span>
                     <h2 className="mt-4 font-condensed uppercase text-white text-5xl md:text-7xl leading-[0.9] tracking-wide">
                         Beyond <span className="ember-text">The Lab</span>
                     </h2>
+                    <p className="mt-4 max-w-xl mx-auto font-dm text-white/70 text-[15px] leading-relaxed">
+                        Retreats with calisthenics, yoga and like-minded people, away from the city.
+                    </p>
                 </div>
 
+                {/* UP NEXT: the mountains */}
+                <div className="relative rounded-[2rem] overflow-hidden bg-espresso text-white reveal">
+                    <img
+                        src={`${GOA}/jungle.webp`}
+                        alt=""
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover opacity-35"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/75 to-espresso/30"></div>
+                    <div className="relative p-7 md:p-12 flex flex-col md:flex-row md:items-end gap-8">
+                        <div className="flex-1">
+                            <span className="inline-flex items-center gap-2 rounded-full bg-rust px-3 py-1.5 brochure-label !tracking-[0.2em] text-white">
+                                <Mountain size={14} /> Up next
+                            </span>
+                            <h3 className="mt-5 font-italiana text-5xl md:text-7xl leading-[0.95] tracking-[0.03em]">Into the Mountains</h3>
+                            <p className="mt-4 max-w-lg font-dm text-[15px] leading-relaxed text-white/80">
+                                Our next retreat heads to the hills: training, yoga, treks and slow mountain evenings. Dates are being finalised.
+                            </p>
+                        </div>
+                        <a
+                            href={MOUNTAIN_WAITLIST_URL}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={() => trackPixelEvent('Lead', { content_name: 'Mountain Retreat Waitlist' })}
+                            className="btn-rust px-7 py-4 whitespace-nowrap self-start md:self-auto"
+                        >
+                            Get early access <ArrowUpRight size={16} />
+                        </a>
+                    </div>
+                </div>
+
+                {/* JUST WRAPPED: Strength & Stillness, Goa */}
                 <Link
                     to={RETREAT_PATH}
-                    className="group grid lg:grid-cols-[1.05fr_1fr] rounded-[2rem] overflow-hidden bg-sand text-espresso shadow-[0_40px_90px_-40px_rgba(243,131,32,0.45)] reveal"
+                    className="group mt-6 grid lg:grid-cols-[1.1fr_1fr] rounded-[2rem] overflow-hidden bg-sand text-espresso shadow-[0_40px_90px_-40px_rgba(243,131,32,0.45)] reveal"
                 >
-                    <div className="relative min-h-[300px] md:min-h-[420px] overflow-hidden">
-                        <img
-                            src={retreat.images.cover}
-                            alt="Retreat group resting on a North Goa beach"
-                            width="993"
-                            height="1404"
-                            loading="lazy"
-                            className="absolute inset-0 w-full h-full object-cover object-[50%_72%] transition-transform duration-[1.4s] ease-out group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/10 to-transparent"></div>
-                        <div className="absolute left-5 right-5 bottom-5 flex flex-wrap gap-2">
-                            <span className="rounded-full bg-rust px-3 py-1.5 brochure-label !tracking-[0.2em] text-white">Goa Retreat</span>
-                            <span className="rounded-full bg-white/15 backdrop-blur px-3 py-1.5 brochure-label !tracking-[0.2em] text-white">{retreat.shortDates}</span>
-                        </div>
+                    <div className="grid grid-cols-3 grid-rows-2 gap-1.5 p-1.5 h-[320px] md:h-[420px]">
+                        {GOA_PHOTOS.map(p => (
+                            <div key={p.src} className={`relative overflow-hidden rounded-2xl ${p.className}`}>
+                                <img
+                                    src={p.src}
+                                    alt={p.alt}
+                                    loading="lazy"
+                                    className={`absolute inset-0 w-full h-full object-cover ${p.pos} transition-transform duration-[1.4s] ease-out group-hover:scale-105`}
+                                />
+                            </div>
+                        ))}
                     </div>
 
                     <div className="p-7 md:p-10 lg:p-12 flex flex-col">
-                        <p className="brochure-label text-rust">Calisthenics Lab India · Presents</p>
+                        <p className="brochure-label text-rust">Just wrapped · Goa · {retreat.shortDates}</p>
                         <h3 className="mt-3 font-italiana leading-none">
-                            <span className="block text-5xl md:text-7xl tracking-[0.04em]">STRENGTH</span>
-                            <span className="block mt-2 font-work font-medium text-rust text-sm md:text-lg tracking-[0.42em]">&amp; STILLNESS</span>
+                            <span className="block text-5xl md:text-6xl tracking-[0.04em]">STRENGTH</span>
+                            <span className="block mt-2 font-work font-medium text-rust text-sm md:text-base tracking-[0.42em]">&amp; STILLNESS</span>
                         </h3>
                         <p className="mt-5 font-dm text-[15px] leading-relaxed text-espresso/75">
-                            {retreat.tagline}. Calisthenics on the sand, daily yoga and breathwork, a sound bath under the stars, a sunrise jungle trek, water sports and a bonfire jam, with people who start as strangers and leave as friends.
+                            Four days by the sea: calisthenics on the sand, daily yoga, a sound bath under the stars, a sunrise jungle trek and a bonfire jam. Strangers on day one, friends by the last.
                         </p>
-
-                        <ul className="mt-6 grid sm:grid-cols-3 gap-4 border-y border-espresso/15 py-5 font-dm text-sm">
-                            <li className="flex items-start gap-2"><CalendarDays size={18} className="text-rust shrink-0" />{retreat.facts[0].value}</li>
-                            <li className="flex items-start gap-2"><MapPin size={18} className="text-rust shrink-0" />{retreat.facts[1].value}</li>
-                            <li className="flex items-start gap-2"><Waves size={18} className="text-rust shrink-0" />{retreat.facts[2].value}</li>
-                        </ul>
-
                         <div className="mt-5 flex flex-wrap gap-2">
                             {retreat.experiences.map(e => (
                                 <span key={e.kicker} className="rounded-full border border-espresso/20 px-3 py-1 brochure-label !tracking-[0.18em] text-espresso/70">{e.kicker}</span>
                             ))}
                         </div>
-
-                        {/* Day 1 to Day 4 at a glance */}
-                        <ol className="mt-6 grid grid-cols-2 gap-3 font-dm">
-                            {retreat.days.map(d => (
-                                <li key={d.number} className="rounded-lg bg-white/60 border border-espresso/10 px-3 py-2.5">
-                                    <p className="brochure-label !tracking-[0.18em] text-rust">Day {d.number} · {d.date.split(' · ')[0]}</p>
-                                    <p className="mt-0.5 font-italiana text-lg leading-tight">{d.title}</p>
-                                    <p className="mt-0.5 text-xs text-espresso/65 leading-snug">{d.highlights.slice(0, 3).join(' · ')}</p>
-                                </li>
-                            ))}
-                        </ol>
-
-                        <div className="mt-auto pt-8 flex flex-wrap items-end justify-between gap-5">
-                            <div>
-                                <p className="brochure-label text-taupe">Per person · twin sharing</p>
-                                <p className="mt-1 font-crimson text-4xl md:text-5xl leading-none">
-                                    {retreat.investment.price.price}
-                                    <span className="ml-3 text-xl text-taupe line-through">{retreat.investment.price.was}</span>
-                                </p>
-                            </div>
-                            <span className="btn-rust px-7 py-4">Explore the retreat <ArrowRight size={16} /></span>
-                        </div>
+                        <span className="mt-auto pt-8 inline-flex items-center gap-2 font-work font-semibold text-xs tracking-[0.2em] uppercase text-rust group-hover:text-espresso transition-colors">
+                            See how it went <ArrowRight size={16} />
+                        </span>
                     </div>
                 </Link>
             </div>

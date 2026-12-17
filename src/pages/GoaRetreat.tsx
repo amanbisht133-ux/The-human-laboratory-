@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import retreatMap from '../assets/retreat-map.svg?raw';
 import type { ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, Plus, X } from 'lucide-react';
+import { ArrowUpRight, Plus, X } from 'lucide-react';
 import caliLogo from '../components/images/CALI@2x.webp';
-import { retreat, retreatStops, RETREAT_PATH, RETREAT_REGISTER_URL, RETREAT_WHATSAPP_URL } from '../data/goaRetreat';
+import { retreat, retreatStops, RETREAT_PATH, MOUNTAIN_WAITLIST_URL, SNEH_RETREATS } from '../data/goaRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { trackPixelEvent } from '../lib/metaPixel';
@@ -104,35 +104,23 @@ function DetailAccordion({ kicker, title, summary, open, onToggle, children }: {
     );
 }
 
-function RegisterButton({ className = '' }: { className?: string }) {
+// The Goa retreat is over: every call to action now points to the next
+// Sneh Retreats edition, in the mountains.
+function WaitlistButton({ className = '' }: { className?: string }) {
     return (
         <a
-            href={RETREAT_REGISTER_URL}
+            href={MOUNTAIN_WAITLIST_URL}
             target="_blank"
             rel="noreferrer"
-            onClick={() => trackPixelEvent('Lead', { content_name: 'Goa Retreat Registration' })}
+            onClick={() => trackPixelEvent('Lead', { content_name: 'Mountain Retreat Waitlist' })}
             className={`btn-rust px-8 py-4 whitespace-nowrap ${className}`}
         >
-            Register now <ArrowUpRight size={16} />
+            Get early access <ArrowUpRight size={16} />
         </a>
     );
 }
 
-function WhatsAppLink() {
-    return (
-        <a
-            href={RETREAT_WHATSAPP_URL}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackPixelEvent('Contact', { content_name: 'Goa Retreat WhatsApp' })}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-4 font-work font-semibold text-xs tracking-[0.2em] uppercase text-white whitespace-nowrap hover:border-rust-light hover:text-rust-light transition-colors"
-        >
-            Ask on WhatsApp <ArrowRight size={16} />
-        </a>
-    );
-}
-
-type Detail = 'journey' | 'stay' | 'guides' | 'booking' | 'invitation' | 'community';
+type Detail = 'journey' | 'stay' | 'guides' | 'invitation' | 'community';
 
 export default function GoaRetreat() {
     usePageMeta(RETREAT_PATH);
@@ -157,7 +145,7 @@ export default function GoaRetreat() {
     const stopFromEvent = (target: EventTarget) => (target as Element).closest?.('[data-stop]')?.getAttribute('data-stop') ?? null;
     const toggleDetail = (d: Detail) => setOpenDetail(openDetail === d ? null : d);
 
-    const { invitation, experiences, lead, facilitators, audience, days, stay, community, investment } = retreat;
+    const { invitation, experiences, lead, facilitators, audience, days, stay, community } = retreat;
     const day = days[activeDay];
 
     return (
@@ -202,6 +190,17 @@ export default function GoaRetreat() {
                 </div>
             )}
 
+            {/* SNEH RETREATS: next retreat */}
+            <a
+                href={MOUNTAIN_WAITLIST_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackPixelEvent('Lead', { content_name: 'Mountain Retreat Waitlist' })}
+                className="block bg-espresso text-white px-4 py-3 text-center hover:bg-rust transition-colors"
+            >
+                <span className="brochure-label !tracking-[0.22em]">{SNEH_RETREATS} · Next up: the mountains · Get early access →</span>
+            </a>
+
             {/* COVER */}
             <section className="relative min-h-[calc(100svh-5rem)] flex flex-col overflow-hidden">
                 <img
@@ -217,14 +216,15 @@ export default function GoaRetreat() {
 
                 <div className="relative z-10 flex-1 flex flex-col items-center text-center px-6 pt-12 md:pt-16 animate-reveal">
                     <img src={caliLogo} alt="Calisthenics Lab India logo" width="1054" height="1460" className="h-14 md:h-16 w-auto rounded-xl bg-espresso p-1.5 shadow-lg" />
-                    <Label className="mt-5 text-espresso">Calisthenics Lab India · Presents</Label>
+                    <Label className="mt-5 text-espresso">{SNEH_RETREATS} · Goa · Completed</Label>
                     <h1 className="mt-5 font-italiana text-espresso leading-none">
                         <span className="block text-[17vw] md:text-[9.5rem] tracking-[0.06em]">STRENGTH</span>{' '}
                         <span className="block mt-2 font-work font-medium text-rust text-lg md:text-3xl tracking-[0.45em] pl-[0.45em]">&amp; STILLNESS</span>
                     </h1>
                     <span className="mt-6 h-px w-12 bg-rust"></span>
                     <Label className="mt-5 text-espresso/80">{retreat.tagline}</Label>
-                    <RegisterButton className="mt-8 !px-7 !py-3.5" />
+                    <p className="mt-6 max-w-md text-[15px] leading-relaxed text-espresso/80">Our Goa retreat, {retreat.dates}, is done. Thank you to everyone who came. Next, we head to the mountains.</p>
+                    <WaitlistButton className="mt-6 !px-7 !py-3.5" />
                 </div>
 
                 <div className="relative z-10 px-6 pb-8 md:pb-10">
@@ -350,40 +350,19 @@ export default function GoaRetreat() {
                 </div>
             </section>
 
-            {/* INVESTMENT: kept up front */}
-            <section className="px-6 pt-16 md:pt-24" id="reserve">
+            {/* UP NEXT: replaces pricing now the Goa retreat is over */}
+            <section className="px-6 pt-16 md:pt-24" id="next">
                 <div className="max-w-5xl mx-auto">
-                    <SectionHead kicker="Investment" title="Reserve your spot" />
-                    <p className="mt-5 text-[15px] md:text-base leading-relaxed max-w-3xl reveal">{investment.intro}</p>
-
-                    <div className="mt-8 reveal">
-                        <div className="rounded-2xl bg-espresso text-white p-7 md:p-9 shadow-[0_30px_60px_-30px_rgba(28,24,19,0.8)]">
-                            <div className="flex items-center justify-between gap-4">
-                                <Label className="text-white/60">Retreat price</Label>
-                                <span className="h-3 w-16 rounded-full bg-rust-light"></span>
+                    <div className="relative rounded-2xl overflow-hidden bg-espresso text-white reveal">
+                        <img src={retreat.images.jungle} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/20"></div>
+                        <div className="relative p-7 md:p-10 flex flex-col md:flex-row md:items-end gap-6">
+                            <div className="flex-1">
+                                <Label className="text-rust-light">{SNEH_RETREATS} · Up next</Label>
+                                <p className="mt-3 font-italiana text-5xl md:text-6xl leading-none">Into the Mountains</p>
+                                <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/80">Training, yoga, treks and slow mountain evenings. Dates are being finalised. Get early access and we'll message you first.</p>
                             </div>
-                            <p className="mt-5 font-crimson text-2xl text-rust-light line-through">{investment.price.was}</p>
-                            <p className="font-crimson text-6xl md:text-7xl leading-none">{investment.price.price}</p>
-                            <Label className="mt-5 text-white/60">{investment.price.note}</Label>
-                            <Label className="mt-2 text-rust-light">{investment.price.saving}</Label>
-                        </div>
-                    </div>
-
-                    <div className="mt-8 grid grid-cols-3 gap-4 reveal">
-                        {investment.extras.map(({ label, value }) => (
-                            <div key={label}>
-                                <Label className="text-taupe">{label}</Label>
-                                <p className="mt-2 font-crimson text-2xl md:text-3xl">{value}</p>
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className="mt-10 rounded-2xl bg-espresso p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 reveal">
-                        <img src={caliLogo} alt="Calisthenics Lab India logo" width="1054" height="1460" className="h-14 md:h-16 w-auto rounded-xl bg-black/40 p-1.5" />
-                        <p className="font-italiana text-4xl md:text-5xl text-white text-center md:text-left flex-1">Reserve your spot</p>
-                        <div className="flex flex-col sm:flex-row gap-3">
-                            <RegisterButton />
-                            <WhatsAppLink />
+                            <WaitlistButton />
                         </div>
                     </div>
                 </div>
@@ -517,22 +496,6 @@ export default function GoaRetreat() {
                         </DetailAccordion>
 
                         <DetailAccordion
-                            kicker="How to book" title="Booking & cancellation" summary="₹10,000 deposit, balance by 28 Nov 2026"
-                            open={openDetail === 'booking'} onToggle={() => toggleDetail('booking')}
-                        >
-                            <div className="grid md:grid-cols-2 gap-8">
-                                <div>
-                                    <Label>How to book</Label>
-                                    <ol className="mt-3 space-y-1.5 text-[15px] font-medium">{investment.howToBook.map((s, i) => <li key={s}>{i + 1}. {s}</li>)}</ol>
-                                </div>
-                                <div>
-                                    <Label>Cancellation</Label>
-                                    <ul className="mt-3 space-y-1.5 text-[15px] font-medium">{investment.cancellation.map(l => <li key={l}>{l}</li>)}</ul>
-                                </div>
-                            </div>
-                        </DetailAccordion>
-
-                        <DetailAccordion
                             kicker="The invitation" title="Why this retreat" summary="Strength is built in effort. Peace is found in stillness."
                             open={openDetail === 'invitation'} onToggle={() => toggleDetail('invitation')}
                         >
@@ -566,7 +529,7 @@ export default function GoaRetreat() {
 
                     <div className="mt-16 pt-5 border-t border-espresso/15 flex flex-wrap items-center justify-between gap-4 text-taupe">
                         <span className="brochure-label !tracking-[0.25em]">{retreat.footer}</span>
-                        <a href={RETREAT_REGISTER_URL} target="_blank" rel="noreferrer" className="brochure-label !tracking-[0.25em] text-rust hover:text-espresso transition-colors">Register now ↗</a>
+                        <a href={MOUNTAIN_WAITLIST_URL} target="_blank" rel="noreferrer" className="brochure-label !tracking-[0.25em] text-rust hover:text-espresso transition-colors">Next: the mountains ↗</a>
                     </div>
                 </div>
             </section>
