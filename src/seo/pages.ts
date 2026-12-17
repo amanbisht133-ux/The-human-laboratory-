@@ -323,14 +323,24 @@ const postPages: PageMeta[] = blogPosts.map(post => ({
 
 const extraPages: PageMeta[] = [
     {
-        path: '/goa-retreat',
+        path: '/sneh-retreats',
         name: 'Sneh Retreats',
+        title: 'Sneh Retreats | Private, Corporate & Family Retreats',
+        description: 'Sneh Retreats hosts yoga and calisthenics retreats in India. Next: the mountains. We also plan private, corporate and family retreats. Call 88267 62234.',
+        h1: 'Sneh Retreats',
+        image: '/images/sneh/mountains.jpg',
+        lastmod: '2026-12-17',
+        schemas: [breadcrumbSchema([{ name: 'Sneh Retreats', path: '/sneh-retreats' }])],
+    },
+    {
+        path: '/goa-retreat',
+        name: 'Strength & Stillness, Goa',
         title: 'Strength & Stillness Goa Retreat | Sneh Retreats',
         description: 'Sneh Retreats: our Goa retreat (10–13 Dec 2026) of calisthenics, yoga, breathwork and sound baths by the sea. Next up: a retreat in the mountains.',
         h1: 'Strength & Stillness',
         image: '/images/goa/cover.jpg',
         lastmod: UPDATED,
-        schemas: [goaEventSchema, breadcrumbSchema([{ name: 'Sneh Retreats', path: '/goa-retreat' }])],
+        schemas: [goaEventSchema, breadcrumbSchema([{ name: 'Sneh Retreats', path: '/sneh-retreats' }, { name: 'Strength & Stillness, Goa', path: '/goa-retreat' }])],
     },
     {
         path: '/yog-lab',

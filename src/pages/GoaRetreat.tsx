@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import retreatMap from '../assets/retreat-map.svg?raw';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Plus, X } from 'lucide-react';
 import caliLogo from '../components/images/CALI@2x.webp';
-import { retreat, retreatStops, RETREAT_PATH, MOUNTAIN_WAITLIST_URL, SNEH_RETREATS, RETREAT_MOMENTS } from '../data/goaRetreat';
+import { retreat, retreatStops, RETREAT_PATH, MOUNTAIN_WAITLIST_URL, SNEH_RETREATS, SNEH_PATH, RETREAT_MOMENTS } from '../data/goaRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { trackPixelEvent } from '../lib/metaPixel';
@@ -172,7 +173,7 @@ export default function GoaRetreat() {
                             <Label>{stop.day} · {stop.time}</Label>
                             <h3 id="stop-title" className="mt-2 font-italiana text-4xl leading-tight">{stop.title}</h3>
                             <p className="mt-4 text-base leading-relaxed text-espresso/85">{stop.what}</p>
-                            <Label className="mt-6 text-taupe">What you will do</Label>
+                            <Label className="mt-6 text-taupe">What it involves</Label>
                             <ul className="mt-3 space-y-2">
                                 {stop.points.map(pt => (
                                     <li key={pt} className="flex gap-2.5 text-[15px] leading-snug">
@@ -190,16 +191,13 @@ export default function GoaRetreat() {
                 </div>
             )}
 
-            {/* SNEH RETREATS: next retreat */}
-            <a
-                href={MOUNTAIN_WAITLIST_URL}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackPixelEvent('Lead', { content_name: 'Mountain Retreat Waitlist' })}
+            {/* Back to the brand page */}
+            <Link
+                to={SNEH_PATH}
                 className="block bg-espresso text-white px-4 py-3 text-center hover:bg-rust transition-colors"
             >
-                <span className="brochure-label !tracking-[0.22em]">{SNEH_RETREATS} · Next up: the mountains · Get early access →</span>
-            </a>
+                <span className="brochure-label !tracking-[0.22em]">← {SNEH_RETREATS} · See all retreats</span>
+            </Link>
 
             {/* COVER */}
             <section className="relative min-h-[calc(100svh-5rem)] flex flex-col overflow-hidden">
@@ -240,7 +238,6 @@ export default function GoaRetreat() {
                 </div>
             </section>
 
-            {/* 4-DAY MAP: the whole retreat at a glance, right after the cover */}
             {/* MOMENTS: real photos from the retreat */}
             <section className="px-4 md:px-6 pt-14 md:pt-20" id="moments" aria-label="Moments from the retreat">
                 <div className="max-w-6xl mx-auto">
@@ -262,12 +259,12 @@ export default function GoaRetreat() {
                 </div>
             </section>
 
-            <section className="px-6 pt-14 md:pt-20" id="four-days" aria-label="Your 4 days at a glance">
+            <section className="px-6 pt-14 md:pt-20" id="four-days" aria-label="The 4 days at a glance">
                 <div className="max-w-5xl mx-auto">
-                    <SectionHead kicker="Day 1 to Day 4" title="Your 4 days at a glance" />
+                    <SectionHead kicker="Day 1 to Day 4" title="The 4 days at a glance" />
                     {/* Illustrated walkway map (src/assets/retreat-map.svg, generated; photos load from /images/goa) */}
                     <p className="mt-4 text-[15px] text-espresso/75 reveal">
-                        Tap <span className="inline-block rounded-full bg-rust px-2.5 py-0.5 text-white text-xs font-bold align-middle">See details ›</span> on any stop to know what it is and what you will do.
+                        Tap <span className="inline-block rounded-full bg-rust px-2.5 py-0.5 text-white text-xs font-bold align-middle">See details ›</span> on any stop to know what it is and what we did.
                     </p>
                     <div
                         className="mt-6 -mx-6 sm:mx-auto max-w-md reveal"
@@ -314,7 +311,7 @@ export default function GoaRetreat() {
             {/* THE EXPERIENCE: compact cards, tap for detail */}
             <section className="px-6 pt-16 md:pt-24">
                 <div className="max-w-5xl mx-auto">
-                    <SectionHead kicker="The Experience" title="What we will do together" />
+                    <SectionHead kicker="The Experience" title="What we did together" />
                     <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
                         {experiences.map((item, i) => {
                             const open = openExperience === i;
@@ -343,7 +340,7 @@ export default function GoaRetreat() {
             {/* FACILITATORS */}
             <section className="px-6 pt-16 md:pt-24" id="facilitators">
                 <div className="max-w-5xl mx-auto">
-                    <SectionHead kicker="Your Facilitators" title="Meet the people guiding you" />
+                    <SectionHead kicker="Facilitators in Goa" title="The people who guided us" />
                     <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
                         {facilitators.map(f => (
                             <article key={f.name} className="rounded-xl bg-white/50 border border-espresso/10 overflow-hidden reveal">
@@ -367,7 +364,7 @@ export default function GoaRetreat() {
                             </article>
                         ))}
                     </div>
-                    <p className="mt-6 text-sm leading-relaxed text-taupe"><span className="font-bold text-espresso">{retreat.team.title}</span> is on the ground for all four days, so you can switch off completely.</p>
+                    <p className="mt-6 text-sm leading-relaxed text-taupe"><span className="font-bold text-espresso">{retreat.team.title}</span> was on the ground for all four days, so everyone could switch off completely.</p>
                 </div>
             </section>
 
@@ -392,7 +389,7 @@ export default function GoaRetreat() {
             {/* DETAILS: everything else, collapsed */}
             <section className="px-6 pt-16 md:pt-24 pb-20 scroll-mt-20" id="details">
                 <div className="max-w-5xl mx-auto">
-                    <SectionHead kicker="The Details" title="Everything you need to know" />
+                    <SectionHead kicker="The Details" title="The full retreat" />
                     <div className="mt-8 border-t border-espresso/20 reveal">
                         <DetailAccordion
                             kicker="Day by day" title="The journey" summary="Four days from opening circle to farewell dinner"
@@ -438,7 +435,7 @@ export default function GoaRetreat() {
                         </DetailAccordion>
 
                         <DetailAccordion
-                            kicker="Your stay" title={stay.title} summary="Beachfront, pool, what's included and what to pack"
+                            kicker="The stay" title={stay.title} summary="Beachfront, pool and what was included"
                             open={openDetail === 'stay'} onToggle={() => toggleDetail('stay')}
                         >
                             <Photo src={retreat.images.stay} alt="Group on the beachfront in North Goa" className="aspect-[16/7]" />
@@ -480,7 +477,7 @@ export default function GoaRetreat() {
                         </DetailAccordion>
 
                         <DetailAccordion
-                            kicker="Your guides" title="Led with care" summary={`${lead.name} and specialist facilitators`}
+                            kicker="The guides" title="Led with care" summary={`${lead.name} and specialist facilitators`}
                             open={openDetail === 'guides'} onToggle={() => toggleDetail('guides')}
                         >
                             <div className="grid md:grid-cols-[1.3fr_1fr] gap-8 items-start">

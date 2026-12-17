@@ -63,6 +63,7 @@ src/
 | `/about` | Founder and team |
 | `/contact` | Map, address, hours, phone |
 | `/blog`, `/blog/:slug` | 3 posts |
+| `/sneh-retreats` | Sneh Retreats brand page: upcoming retreat, past retreats, custom retreats |
 | `/goa-retreat` | Strength & Stillness retreat |
 | `/yog-lab` | The Yog Lab yoga classes |
 
@@ -118,7 +119,8 @@ Shared components in `CaliLab.tsx`: `SectionHeading`, `Accordion`, `FeatureCard`
 
 - **Sneh Retreats** is the retreats brand. "Strength & Stillness" was the name of its first retreat (Goa, 10–13 Dec 2026), not the company. That retreat is complete.
 - The home-page popup was removed (`GoaRetreatPopup.tsx` deleted). The home "Beyond The Lab" section (`RetreatSpotlight.tsx`) now shows **Up next: Into the Mountains** (Get early access → WhatsApp, `MOUNTAIN_WAITLIST_URL`) and a **Just wrapped** card for Strength & Stillness with a photo mosaic, linking to `/goa-retreat`.
-- `/goa-retreat` is now a recap: no Tally register button, pricing or booking section; every CTA points to the mountains waitlist. Nav label is "Sneh Retreats".
+- `/goa-retreat` is now a recap: no Tally register button, pricing or booking section; every CTA points to the mountains waitlist. It opens from the small Strength & Stillness box (`RetreatBox.tsx`) on the home page and on `/sneh-retreats`.
+- `/sneh-retreats` (`SnehRetreats.tsx`, nav label "Sneh Retreats") is the brand page: logo, upcoming mountain retreat, one small box per past retreat, and private/corporate/family retreats with "Book a consultation" on 88267 62234. Past facilitators are named only on their own retreat's page. Add a `RetreatBox` for each new completed retreat.
 
 ## 4b. Goa retreat ("Strength & Stillness", 10–13 Dec 2026)
 
