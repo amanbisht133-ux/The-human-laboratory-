@@ -255,6 +255,15 @@ export const retreat = {
     }
 };
 
+// Sneh Retreats is the retreats brand. "Strength & Stillness" (Goa, Dec 2026)
+// was its first retreat and is now complete; the next one is in the mountains.
+export const SNEH_RETREATS = 'Sneh Retreats';
+export const RETREAT_COMPLETED = true;
+
+export const MOUNTAIN_WAITLIST_URL = `https://api.whatsapp.com/send?phone=918826762234&text=${encodeURIComponent(
+    "Hi! I'd like early access to the upcoming Sneh Retreats mountain retreat. Please share the details when they're out."
+)}`;
+
 export const RETREAT_REGISTER_URL = 'https://tally.so/r/dbWe7o';
 
 export const RETREAT_WHATSAPP_URL = `https://api.whatsapp.com/send?phone=918826762234&text=${encodeURIComponent(

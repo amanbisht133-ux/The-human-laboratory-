@@ -218,9 +218,6 @@ const goaEventSchema = {
         address: { '@type': 'PostalAddress', addressRegion: 'Goa', addressCountry: 'IN' },
     },
     organizer: businessRef,
-    offers: [
-        { '@type': 'Offer', name: 'Per person, twin sharing', price: '30000', priceCurrency: 'INR', url: abs('/goa-retreat') },
-    ],
 };
 
 const UPDATED = '2026-11-24';
@@ -327,13 +324,13 @@ const postPages: PageMeta[] = blogPosts.map(post => ({
 const extraPages: PageMeta[] = [
     {
         path: '/goa-retreat',
-        name: 'Goa Retreat',
-        title: 'Strength & Stillness: Goa Wellness Retreat, Dec 2026',
-        description: 'Four-day beachfront wellness retreat in North Goa by Calisthenics Lab India: calisthenics, yoga, breathwork and sound healing. 10–13 Dec 2026.',
+        name: 'Sneh Retreats',
+        title: 'Strength & Stillness Goa Retreat | Sneh Retreats',
+        description: 'Sneh Retreats: our Goa retreat (10–13 Dec 2026) of calisthenics, yoga, breathwork and sound baths by the sea. Next up: a retreat in the mountains.',
         h1: 'Strength & Stillness',
         image: '/images/goa/cover.jpg',
         lastmod: UPDATED,
-        schemas: [goaEventSchema, breadcrumbSchema([{ name: 'Goa Retreat', path: '/goa-retreat' }])],
+        schemas: [goaEventSchema, breadcrumbSchema([{ name: 'Sneh Retreats', path: '/goa-retreat' }])],
     },
     {
         path: '/yog-lab',
