@@ -264,6 +264,37 @@ export const MOUNTAIN_WAITLIST_URL = `https://api.whatsapp.com/send?phone=918826
     "Hi! I'd like early access to the upcoming Sneh Retreats mountain retreat. Please share the details when they're out."
 )}`;
 
+// Real photos from the retreat (10–13 Dec 2026), enhanced for the web.
+const R = '/images/goa/retreat-2026';
+export const RETREAT_MOMENTS: { src: string; alt: string }[] = [
+    { src: `${R}/beach-group.webp`, alt: 'Retreat group in Strength & Stillness tees on the beach' },
+    { src: `${R}/sunset-workout.webp`, alt: 'Sunset calisthenics session by the sea' },
+    { src: `${R}/handstand-silhouette.webp`, alt: 'Handstand on the pool rails at sunset' },
+    { src: `${R}/certificates.webp`, alt: 'Guests with their retreat certificates' },
+    { src: `${R}/trek-selfie.webp`, alt: 'Group selfie on the jungle trek' },
+    { src: `${R}/night-meditation.webp`, alt: 'Night meditation under the palms' },
+    { src: `${R}/pool-dips-coaching.webp`, alt: 'Coaching dips by the pool' },
+    { src: `${R}/banana-boat.webp`, alt: 'Water sports on the beach' },
+    { src: `${R}/aman-jungle-sitting.webp`, alt: 'Resting in the jungle on the trek' },
+    { src: `${R}/sunset-breathwork.webp`, alt: 'Breathwork in the studio at sunset' },
+    { src: `${R}/kid-coaching.webp`, alt: 'Coaches guiding a young guest on the rails' },
+    { src: `${R}/studio-yoga.webp`, alt: 'Morning yoga in the sea-view studio' },
+    { src: `${R}/cacao-circle.webp`, alt: 'Cacao ceremony circle' },
+    { src: `${R}/tree-hang.webp`, alt: 'Hanging from a tree on the trek' },
+    { src: `${R}/opening-circle.webp`, alt: 'Opening circle in the studio' },
+    { src: `${R}/jungle-light.webp`, alt: 'Morning light in the jungle' },
+    { src: `${R}/pool-rows.webp`, alt: 'Rows on the pool rails' },
+    { src: `${R}/dinner-group.webp`, alt: 'Farewell dinner group photo' },
+    { src: `${R}/sunset-forward-bend.webp`, alt: 'Forward bends at sunset' },
+    { src: `${R}/selfie-studio.webp`, alt: 'Group selfie in the studio' },
+    { src: `${R}/studio-cat-cow.webp`, alt: 'Mobility work in the studio' },
+    { src: `${R}/pool-dips.webp`, alt: 'Dip practice in a retreat tee' },
+    { src: `${R}/night-meditation-2.webp`, alt: 'Evening meditation on the lawn' },
+    { src: `${R}/aman-jungle.webp`, alt: 'On the rocks of the jungle trail' },
+    { src: `${R}/studio-twists.webp`, alt: 'Seated twists in the studio' },
+    { src: `${R}/dinner-selfie.webp`, alt: 'Selfie at the farewell dinner' }
+];
+
 export const RETREAT_REGISTER_URL = 'https://tally.so/r/dbWe7o';
 
 export const RETREAT_WHATSAPP_URL = `https://api.whatsapp.com/send?phone=918826762234&text=${encodeURIComponent(
