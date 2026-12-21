@@ -229,7 +229,7 @@ export const ukStops: Record<string, UkStop> = {
         note: 'Dinner tonight is on your own, at 8:30 PM.',
     },
     'd1-4': {
-        day: 'Day 1 · Wed 24 March', time: '7:30 PM', title: 'Sound bath', image: `${I}/practice-sound-healing.jpg`,
+        day: 'Day 1 · Wed 24 March', time: '7:30 PM', title: 'Sound bath', image: `${I}/sound-bath.jpg`,
         what: 'A sound bath is deep relaxation through sound. You lie down comfortably while instruments such as singing bowls are played around you, and the tones help the body let go after a day of travel.',
         points: ['You simply lie down and listen', 'Nothing to learn and nothing to do', 'Many people drift off, and that is completely fine'],
         note: 'Wear something warm and comfortable.',
@@ -271,7 +271,7 @@ export const ukStops: Record<string, UkStop> = {
         note: 'Keep a light jacket handy: Mussoorie mornings are cold.',
     },
     'd3-3': {
-        day: 'Day 3 · Fri 26 March', time: '5:30 PM', title: 'Landour walk', image: `${I}/day3-mussoorie-800.jpg`,
+        day: 'Day 3 · Fri 26 March', time: '5:30 PM', title: 'Landour walk', image: `${I}/landour.jpg`,
         what: 'An evening walk through Landour, the quiet old town above Mussoorie, past Char Dukan and along its old lanes.',
         points: ['An easy walk at an easy pace', 'Char Dukan and the old lanes', 'Dinner on your own at 7:30 PM'],
         note: 'Wear walking shoes.',
