@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Download, MessageCircle, Phone, Plus, X } from 'lucide-react';
+import ukMap from '../assets/uttarakhand-map.svg?raw';
 import { business } from '../data/business';
 import { SNEH_PATH, SNEH_RETREATS } from '../data/goaRetreat';
-import { SNEH_INSTAGRAM, UK_PATH, UK_PDF, UK_WHATSAPP_URL, ukRetreat, type UkPhoto } from '../data/uttarakhandRetreat';
+import { SNEH_INSTAGRAM, UK_PATH, UK_PDF, UK_WHATSAPP_URL, ukRetreat, ukStops, type UkPhoto } from '../data/uttarakhandRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { trackPixelCustom, trackPixelEvent } from '../lib/metaPixel';
@@ -149,10 +150,68 @@ export default function UttarakhandRetreat() {
         return () => observer.disconnect();
     }, []);
 
+    // Map stop whose pop-up is open (key from data-stop in the SVG), or null
+    const [stopKey, setStopKey] = useState<string | null>(null);
+    const stop = stopKey ? ukStops[stopKey] : null;
+    useEffect(() => {
+        if (!stopKey) return;
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setStopKey(null); };
+        document.addEventListener('keydown', onKey);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = '';
+        };
+    }, [stopKey]);
+    const stopFromEvent = (target: EventTarget) => (target as Element).closest?.('[data-stop]')?.getAttribute('data-stop') ?? null;
+    const openStop = (key: string | null) => {
+        if (!key) return;
+        trackPixelCustom('RetreatMapStop', { content_name: 'Uttarakhand Retreat', stop: key });
+        setStopKey(key);
+    };
+
     const r = ukRetreat;
 
     return (
         <div className="bg-sand text-espresso font-dm overflow-x-hidden pb-24 md:pb-0">
+            {stop && (
+                <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="stop-title">
+                    <div className="absolute inset-0 bg-espresso/70" onClick={() => setStopKey(null)}></div>
+                    <div className="relative w-full sm:max-w-md max-h-[88svh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-sand text-espresso shadow-2xl">
+                        <button
+                            onClick={() => setStopKey(null)}
+                            aria-label="Close"
+                            autoFocus
+                            className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-espresso/80 text-white"
+                        >
+                            <X size={20} />
+                        </button>
+                        {stop.image ? (
+                            <img src={stop.image} alt="" className="h-52 w-full object-cover" />
+                        ) : (
+                            <div className="h-24 w-full bg-[#1f3a32]"></div>
+                        )}
+                        <div className="p-6 pb-8">
+                            <Label>{stop.day} · {stop.time}</Label>
+                            <h3 id="stop-title" className="mt-2 font-italiana text-4xl leading-tight">{stop.title}</h3>
+                            <p className="mt-4 text-base leading-relaxed text-espresso/85">{stop.what}</p>
+                            <ul className="mt-5 space-y-2">
+                                {stop.points.map(pt => (
+                                    <li key={pt} className="flex gap-2.5 text-[15px] leading-snug">
+                                        <span aria-hidden="true" className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-rust"></span>
+                                        <span>{pt}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="mt-5 rounded-xl bg-white/70 border border-espresso/10 px-4 py-3 text-sm leading-relaxed">
+                                <span className="font-bold text-rust">Good to know: </span>{stop.note}
+                            </p>
+                            <button onClick={() => setStopKey(null)} className="btn-rust mt-6 w-full justify-center min-h-12 px-7 py-3.5">Back to the map</button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             <Link to={SNEH_PATH} className="block bg-espresso text-white px-4 py-3 text-center hover:bg-rust transition-colors">
                 <span className="brochure-label !tracking-[0.22em]">← {SNEH_RETREATS} · See all retreats</span>
             </Link>
@@ -200,34 +259,36 @@ export default function UttarakhandRetreat() {
                 </div>
             </section>
 
-            {/* Trip at a glance + route */}
-            <section className="px-6 pb-14 md:pb-24">
+            {/* Illustrated route map (src/assets/uttarakhand-map.svg, generated); each stop opens a pop-up */}
+            <section className="px-6 pb-14 md:pb-24" id="six-days" aria-label="The 6 days at a glance">
                 <div className="max-w-5xl mx-auto">
-                    <Heading kicker="Six days">Trip at a glance</Heading>
-                    <div className="mt-8 md:grid md:grid-cols-[1fr_1.2fr] md:gap-14">
-                        <ol className="relative ml-2 border-l-2 border-dashed border-[#c9a15a]/70 reveal" aria-label="Route">
-                            {r.route.map(({ place, when }) => (
-                                <li key={place} className="relative pl-7 pb-6 last:pb-0">
-                                    <span aria-hidden="true" className="absolute -left-[9px] top-1 size-4 rounded-full border-[3px] border-[#1f3a32] bg-sand"></span>
-                                    <p className="font-semibold text-[17px] leading-tight">{place}</p>
-                                    <p className="text-sm text-taupe">{when}</p>
-                                </li>
-                            ))}
-                        </ol>
-                        <ul className="mt-10 md:mt-0 reveal">
-                            {r.glance.map((text, i) => (
-                                <li key={text} className="grid grid-cols-[4rem_1fr] gap-3 border-b border-espresso/10 py-3.5 text-[15px] leading-snug">
-                                    <span className="font-semibold text-[#b98a3a]">Day {i + 1}</span>
-                                    <span>{text}</span>
-                                </li>
-                            ))}
-                        </ul>
+                    <Heading kicker="Rishikesh · Mussoorie · Dehradun">The 6 days at a glance</Heading>
+                    <p className="mt-4 text-[15px] text-espresso/75 reveal">
+                        Tap <span className="inline-block rounded-full bg-rust px-2.5 py-0.5 text-white text-xs font-bold align-middle">See details ›</span> on any stop to see what it is.
+                    </p>
+                    <div
+                        className="mt-6 -mx-6 sm:mx-auto max-w-md reveal"
+                        onClick={e => openStop(stopFromEvent(e.target))}
+                        onKeyDown={e => {
+                            if (e.key !== 'Enter' && e.key !== ' ') return;
+                            const k = stopFromEvent(e.target);
+                            if (k) { e.preventDefault(); openStop(k); }
+                        }}
+                        dangerouslySetInnerHTML={{ __html: ukMap }}
+                    />
+                    <div className="mt-4 text-center">
+                        <button
+                            onClick={() => document.getElementById('day-by-day')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                            className="btn-rust min-h-12 px-7 py-3.5"
+                        >
+                            See full timings
+                        </button>
                     </div>
                 </div>
             </section>
 
             {/* Day by day */}
-            <section className="px-6 pb-14 md:pb-24">
+            <section className="px-6 pb-14 md:pb-24 scroll-mt-20" id="day-by-day">
                 <div className="max-w-5xl mx-auto">
                     <Heading kicker="Tap a day to open it">Day by day</Heading>
                     <div className="mt-6 border-t border-espresso/15">

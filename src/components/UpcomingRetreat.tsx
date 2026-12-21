@@ -19,7 +19,7 @@ export default function UpcomingRetreat({ className = '' }: { className?: string
                     sizes="(min-width: 768px) 560px, 100vw"
                     alt={cover.alt}
                     width="800"
-                    height="594"
+                    height="520"
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover object-[50%_60%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
                 />

@@ -202,3 +202,144 @@ export const ukRetreat = {
     ],
     closingPhoto: photo('closing-road', 'Headlight trails on the winding mountain road at night'),
 };
+
+// What each stop on the illustrated map is, shown in a pop-up when it is tapped.
+// Keys match data-stop in src/assets/uttarakhand-map.svg (d<day>-<stop>).
+// Timings and inclusions come from the itinerary; the rest only explains what
+// each activity or place is.
+export type UkStop = { day: string; time: string; title: string; image?: string; what: string; points: string[]; note: string };
+
+export const ukStops: Record<string, UkStop> = {
+    'd1-1': {
+        day: 'Day 1 · Wed 24 March', time: 'By 1:00 PM', title: 'Arrive and drive to Rishikesh', image: `${I}/cover-800.webp`,
+        what: 'Land at Dehradun airport and we pick you up and drive you to Rishikesh, on the banks of the Ganga. At 2 PM you check in, find a welcome kit in your room, and rest until the evening.',
+        points: ['Airport pickup from Dehradun', 'Check in at 2:00 PM, welcome kit in your room', 'Rest from 3:00 PM'],
+        note: 'Please arrive in Dehradun by 1 PM on Day 1.',
+    },
+    'd1-2': {
+        day: 'Day 1 · Wed 24 March', time: '4:45 PM', title: 'Welcome circle and chai', image: `${I}/welcome-group-800.webp`,
+        what: 'We sit together over chai, meet each other and the team, and talk about the six days ahead. Then, at 5:30 PM, we walk to the ghat together.',
+        points: ['Meet the group you will travel with', 'Hear how the days will flow', 'An easy walk to the ghat at 5:30 PM'],
+        note: 'The photo is from our last retreat, Strength & Stillness.',
+    },
+    'd1-3': {
+        day: 'Day 1 · Wed 24 March', time: '6:15 PM', title: 'Ganga Aarti', image: `${I}/day1-aarti-800.webp`,
+        what: 'The Ganga Aarti is an evening ritual of offering to the river. Lamps are raised and circled in time with chants and bells as the light fades over the water.',
+        points: ['Held on the ghat at dusk', 'Lamps, chants and bells by the river', 'A calm first evening in Rishikesh'],
+        note: 'Dinner tonight is on your own, at 8:30 PM.',
+    },
+    'd1-4': {
+        day: 'Day 1 · Wed 24 March', time: '7:30 PM', title: 'Sound bath', image: `${I}/practice-sound-healing.webp`,
+        what: 'A sound bath is deep relaxation through sound. You lie down comfortably while instruments such as singing bowls are played around you, and the tones help the body let go after a day of travel.',
+        points: ['You simply lie down and listen', 'Nothing to learn and nothing to do', 'Many people drift off, and that is completely fine'],
+        note: 'Wear something warm and comfortable.',
+    },
+    'd2-1': {
+        day: 'Day 2 · Thu 25 March', time: '6:30 AM', title: 'Sunrise meditation by the Ganga', image: `${I}/practice-breathwork.webp`,
+        what: 'We start the day sitting quietly by the river as the sun comes up, with a guided meditation to settle the mind before an active day.',
+        points: ['Guided, so it works for first-timers', 'By the Ganga at sunrise', 'Breakfast and check out at 8:00 AM'],
+        note: 'Pack your bag the night before: we check out after breakfast.',
+    },
+    'd2-2': {
+        day: 'Day 2 · Thu 25 March', time: '9:30 AM', title: 'River rafting, Shivpuri stretch', image: `${I}/day2-rafting-800.webp`,
+        what: 'White water on the Ganga, with trained guides. We raft the Shivpuri stretch together as a group, then check in at the riverside camp at 1:30 PM.',
+        points: ['Rafting with trained guides', 'Included in the retreat', 'Free time by the river from 2:30 PM'],
+        note: 'Bring swimwear and quick-dry clothes for rafting.',
+    },
+    'd2-3': {
+        day: 'Day 2 · Thu 25 March', time: '5:15 PM', title: 'Calisthenics on the beach', image: `${I}/practice-calisthenics.webp`,
+        what: 'Calisthenics is strength training with your own bodyweight. This session is on the river beach at the camp, coached for every level, and flows into breathwork by the river at sunset at 6:15 PM.',
+        points: ['Bodyweight strength and skills, for every level', 'Easier and harder versions of every exercise', 'Breathwork by the river at sunset'],
+        note: 'Wear workout clothes. No experience needed.',
+    },
+    'd2-4': {
+        day: 'Day 2 · Thu 25 March', time: '7:30 PM', title: 'Dinner, bonfire and music night', image: `${I}/bonfire.webp`,
+        what: 'Dinner at the camp, then we gather around the bonfire. From 8:30 PM it is music night by the river: songs, stories and whoever wants to join in.',
+        points: ['Dinner at the camp is included tonight', 'Bonfire by the river', 'Music night from 8:30 PM'],
+        note: 'Bring an instrument if you play one.',
+    },
+    'd3-1': {
+        day: 'Day 3 · Fri 26 March', time: '6:30 AM', title: 'Sunrise yoga and meditation', image: `${I}/practice-yoga.webp`,
+        what: 'Sunrise yoga by the river at our camp, followed by meditation. A gentle practice to open the body before the drive up to the hills.',
+        points: ['Yoga by the river at sunrise', 'Meditation to close', 'Breakfast at 7:30 AM'],
+        note: 'Bring your own yoga mat. We carry a few spares.',
+    },
+    'd3-2': {
+        day: 'Day 3 · Fri 26 March', time: '8:30 AM', title: 'Drive to Mussoorie', image: `${I}/day3-mussoorie-800.webp`,
+        what: 'We drive up from the river into the hills, about 3 hours, to Mussoorie. Check in at 12:30 PM, rest, and at 4:30 PM a stretch and recovery session.',
+        points: ['About 3 hours by road, travel included', 'Check in at 12:30 PM', 'Stretch and recovery session at 4:30 PM'],
+        note: 'Keep a light jacket handy: Mussoorie mornings are cold.',
+    },
+    'd3-3': {
+        day: 'Day 3 · Fri 26 March', time: '5:30 PM', title: 'Landour walk', image: `${I}/day3-mussoorie-800.webp`,
+        what: 'An evening walk through Landour, the quiet old town above Mussoorie, past Char Dukan and along its old lanes.',
+        points: ['An easy walk at an easy pace', 'Char Dukan and the old lanes', 'Dinner on your own at 7:30 PM'],
+        note: 'Wear walking shoes.',
+    },
+    'd4-1': {
+        day: 'Day 4 · Sat 27 March', time: '6:30 AM', title: 'Hike at George Everest', image: `${I}/day4-george-everest-800.webp`,
+        what: 'We leave the hotel at 6 AM for a morning hike at George Everest. At the top, at 7:30 AM, bodyweight calisthenics drills on mats, with the mountains around you. Breakfast at 8:45 AM.',
+        points: ['Leave the hotel at 6:00 AM', 'Morning hike', 'Calisthenics drills at the top, on mats'],
+        note: 'Wear walking shoes and a light jacket for the cold morning.',
+    },
+    'd4-2': {
+        day: 'Day 4 · Sat 27 March', time: '9:45 AM', title: 'Happy Valley and the Tibetan monastery',
+        what: 'After breakfast we visit Happy Valley and its Tibetan monastery, then head back to rest at the hotel at 11:30 AM.',
+        points: ['Happy Valley, Mussoorie', 'The Tibetan monastery', 'Rest at the hotel from 11:30 AM'],
+        note: 'Lunch today is on your own, at 1:00 PM.',
+    },
+    'd4-3': {
+        day: 'Day 4 · Sat 27 March', time: '3:30 PM', title: 'Gun Hill for sunset',
+        what: 'We take the ropeway up to Gun Hill for sunset, then at 6:30 PM an evening walk on Mall Road.',
+        points: ['Up by ropeway', 'Sunset at Gun Hill', 'Evening walk on Mall Road at 6:30 PM'],
+        note: 'Carry a power bank: you will want photos.',
+    },
+    'd5-1': {
+        day: 'Day 5 · Sun 28 March', time: '6:30 AM', title: 'Jal neti', image: `${I}/practice-jal-neti.webp`,
+        what: 'Jal neti is a gentle nose cleanse with warm salt water, a traditional yogic practice guided step by step.',
+        points: ['Warm salt water, poured gently through the nose', 'Guided step by step', 'Breakfast and check out at 8:00 AM'],
+        note: 'Jal neti is done only with clean, boiled and cooled water. It is skipped if you have a blocked nose, ear infection or recent nose surgery.',
+    },
+    'd5-2': {
+        day: 'Day 5 · Sun 28 March', time: '11:00 AM', title: "Robber's Cave", image: `${I}/day5-robbers-cave-800.webp`,
+        what: "We drive down from Mussoorie with a stop at Maggi Point, then visit Robber's Cave in Dehradun. At 2 PM we check in at the Dehradun stay and relax.",
+        points: ['Drive down from 9:00 AM', 'A stop at Maggi Point', "Robber's Cave at 11:00 AM"],
+        note: 'Lunch is on your own, at 12:30 PM.',
+    },
+    'd5-3': {
+        day: 'Day 5 · Sun 28 March', time: '6:00 PM', title: 'Cacao ceremony', image: `${I}/practice-cacao.webp`,
+        what: 'A warm cup of cacao to open the heart. We sit together, slow down and share, as a soft start to the last evening.',
+        points: ['A warm cup of cacao', 'Sitting together as a group', 'Leads into ecstatic dance at 7:00 PM'],
+        note: 'Come as you are.',
+    },
+    'd5-4': {
+        day: 'Day 5 · Sun 28 March', time: '7:00 PM', title: 'Ecstatic dance', image: `${I}/practice-ecstatic-dance.webp`,
+        what: 'Free movement to music. No steps, no rules, and nobody watching: you move however the music moves you.',
+        points: ['No dance experience needed', 'No choreography', 'Dinner on your own at 8:30 PM'],
+        note: 'Wear something you can move freely in.',
+    },
+    'd6-1': {
+        day: 'Day 6 · Mon 29 March', time: '7:00 AM', title: 'Calisthenics skills workshop',
+        what: 'A calisthenics skills workshop at a partner gym in Dehradun: bodyweight strength and skills, for every level. Breakfast at 8:45 AM.',
+        points: ['At a partner gym', 'Skills for every level', 'Breakfast at 8:45 AM'],
+        note: 'Wear workout clothes.',
+    },
+    'd6-2': {
+        day: 'Day 6 · Mon 29 March', time: '9:30 AM', title: 'Closing circle',
+        what: 'We sit together one last time and share what we are taking home from the six days. Check out at 11:00 AM.',
+        points: ['The whole group together', 'Time to share and say goodbye', 'Check out at 11:00 AM'],
+        note: 'Pack before breakfast so the morning stays slow.',
+    },
+    'd6-3': {
+        day: 'Day 6 · Mon 29 March', time: '11:30 AM', title: 'Forest Research Institute, Dehradun',
+        what: 'A last visit before the airport: the Forest Research Institute in Dehradun.',
+        points: ['In Dehradun', 'On the way out', 'Airport drop at 1:30 PM'],
+        note: 'Travel is included.',
+    },
+    'd6-4': {
+        day: 'Day 6 · Mon 29 March', time: '1:30 PM', title: 'Airport drop',
+        what: 'We drop you at Dehradun airport. Until next time.',
+        points: ['Airport drop included', 'Dehradun airport', 'Until next time'],
+        note: 'Please book flights after 4 PM.',
+    },
+};
