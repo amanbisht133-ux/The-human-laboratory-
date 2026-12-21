@@ -218,7 +218,7 @@ export default function UttarakhandRetreat() {
                 <div className="max-w-6xl mx-auto">
                     <div className="px-6"><Heading kicker="Full timings">Day by day</Heading></div>
                     <p className="mt-3 px-6 font-manrope text-[13px] text-ink-soft/60 md:hidden">Swipe to see all six days →</p>
-                    <ol className="mt-7 flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-6 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    <ol className="mt-7 flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-6 px-6 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {r.days.map((day, i) => (
                             <li key={day.label} className="snap-start shrink-0 w-[82%] sm:w-[48%] md:w-auto rounded-[1.5rem] bg-white/70 border border-forest/10 overflow-hidden flex flex-col">
                                 <div className="relative aspect-[16/9] overflow-hidden">
