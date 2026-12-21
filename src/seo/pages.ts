@@ -220,6 +220,25 @@ const goaEventSchema = {
     organizer: businessRef,
 };
 
+const uttarakhandEventSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: 'Uttarakhand Retreat by Sneh Retreats',
+    description: 'Six days of yoga, calisthenics, breathwork, river rafting and Himalayan air across Rishikesh, Mussoorie and Dehradun.',
+    startDate: '2027-03-24',
+    endDate: '2027-03-29',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+    image: abs('/images/sneh/uttarakhand-2027/og.jpg'),
+    url: abs('/retreats/uttarakhand-2027'),
+    location: [
+        { '@type': 'Place', name: 'Rishikesh', address: { '@type': 'PostalAddress', addressLocality: 'Rishikesh', addressRegion: 'Uttarakhand', addressCountry: 'IN' } },
+        { '@type': 'Place', name: 'Mussoorie', address: { '@type': 'PostalAddress', addressLocality: 'Mussoorie', addressRegion: 'Uttarakhand', addressCountry: 'IN' } },
+        { '@type': 'Place', name: 'Dehradun', address: { '@type': 'PostalAddress', addressLocality: 'Dehradun', addressRegion: 'Uttarakhand', addressCountry: 'IN' } },
+    ],
+    organizer: { '@type': 'Organization', name: 'Sneh Retreats by Calisthenics Lab India', url: abs('/sneh-retreats') },
+};
+
 const UPDATED = '2026-11-24';
 
 const corePages: PageMeta[] = [
@@ -326,11 +345,21 @@ const extraPages: PageMeta[] = [
         path: '/sneh-retreats',
         name: 'Sneh Retreats',
         title: 'Sneh Retreats | Private, Corporate & Family Retreats',
-        description: 'Sneh Retreats hosts yoga and calisthenics retreats in India. Next: the mountains. We also plan private, corporate and family retreats. Call 88267 62234.',
+        description: 'Sneh Retreats hosts yoga and calisthenics retreats in India. Next: Uttarakhand, 24–29 March 2027. We also plan private, corporate and family retreats.',
         h1: 'Sneh Retreats',
         image: '/images/sneh/mountains.jpg',
-        lastmod: '2026-12-17',
+        lastmod: '2026-12-21',
         schemas: [breadcrumbSchema([{ name: 'Sneh Retreats', path: '/sneh-retreats' }])],
+    },
+    {
+        path: '/retreats/uttarakhand-2027',
+        name: 'Uttarakhand Retreat',
+        title: 'Uttarakhand Retreat · 24–29 March 2027 | Sneh Retreats',
+        description: 'Six days of yoga, calisthenics and breathwork by the Ganga and in the Himalayas: Rishikesh, Mussoorie and Dehradun, 24–29 March 2027. WhatsApp to reserve.',
+        h1: 'Uttarakhand Retreat',
+        image: '/images/sneh/uttarakhand-2027/og.jpg',
+        lastmod: '2026-12-21',
+        schemas: [uttarakhandEventSchema, breadcrumbSchema([{ name: 'Sneh Retreats', path: '/sneh-retreats' }, { name: 'Uttarakhand Retreat', path: '/retreats/uttarakhand-2027' }])],
     },
     {
         path: '/goa-retreat',

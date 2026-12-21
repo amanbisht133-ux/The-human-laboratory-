@@ -12,6 +12,7 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const GoaRetreat = lazy(() => import('./pages/GoaRetreat'));
 const SnehRetreats = lazy(() => import('./pages/SnehRetreats'));
+const UttarakhandRetreat = lazy(() => import('./pages/UttarakhandRetreat'));
 const YogLab = lazy(() => import('./pages/YogLab'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -34,6 +35,7 @@ export default function AppRoutes() {
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="sneh-retreats" element={<SnehRetreats />} />
+          <Route path="retreats/uttarakhand-2027" element={<UttarakhandRetreat />} />
           <Route path="goa-retreat" element={<GoaRetreat />} />
           <Route path="yog-lab" element={<YogLab />} />
           {/* Old page, merged into the home page (Vercel also 301s it) */}

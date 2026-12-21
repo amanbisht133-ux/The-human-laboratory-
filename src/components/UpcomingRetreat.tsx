@@ -1,38 +1,40 @@
-import { ArrowUpRight } from 'lucide-react';
-import { MOUNTAIN_WAITLIST_URL } from '../data/goaRetreat';
-import { trackPixelEvent } from '../lib/metaPixel';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { UK_PATH, ukRetreat } from '../data/uttarakhandRetreat';
+import { trackPixelCustom } from '../lib/metaPixel';
 
-/** Next retreat: jungle photo with the words kept below the person in it. */
+/** Next retreat: the whole card opens its page. The photo sits above the words so no text covers the people in it. */
 export default function UpcomingRetreat({ className = '' }: { className?: string }) {
+    const { cover, name, places, dates, length } = ukRetreat;
     return (
-        <div className={`relative rounded-[1.75rem] overflow-hidden bg-espresso text-white min-h-[35rem] md:min-h-[36rem] flex flex-col justify-end ${className}`}>
-            <img
-                src="/images/sneh/mountains.webp"
-                alt="Standing on a rock in the jungle as morning light comes through the trees"
-                width="1200"
-                height="1600"
-                loading="lazy"
-                className="absolute inset-x-0 top-0 w-full h-[27.5rem] md:h-full object-cover object-bottom md:object-[50%_42%]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-espresso from-22% via-espresso/80 via-42% to-transparent to-60%"></div>
-            <div className="relative p-6 md:p-10 flex flex-col md:flex-row md:items-end gap-5 md:gap-8">
-                <div className="flex-1">
-                    <p className="font-dm font-semibold text-sm text-white [text-shadow:0_1px_8px_rgba(28,24,19,0.9)]">Upcoming, dates soon</p>
-                    <p className="mt-2 font-italiana text-5xl md:text-6xl leading-[0.95]">Into the Mountains</p>
-                    <p className="mt-3 max-w-lg font-dm text-[15px] leading-relaxed text-white/85">
-                        Training, yoga, treks and slow mountain evenings.
-                    </p>
-                </div>
-                <a
-                    href={MOUNTAIN_WAITLIST_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => trackPixelEvent('Lead', { content_name: 'Mountain Retreat Waitlist' })}
-                    className="btn-rust px-7 py-4 whitespace-nowrap self-start md:self-auto"
-                >
-                    Get early access <ArrowUpRight size={16} />
-                </a>
+        <Link
+            to={UK_PATH}
+            onClick={() => trackPixelCustom('UpcomingRetreatTap', { content_name: 'Uttarakhand Retreat' })}
+            className={`group block rounded-[1.75rem] overflow-hidden bg-[#1f3a32] text-[#f5eedf] md:grid md:grid-cols-[1.25fr_1fr] shadow-[0_30px_60px_-36px_rgba(0,0,0,0.7)] ${className}`}
+        >
+            <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[26rem] overflow-hidden md:order-2">
+                <img
+                    src={cover.src}
+                    srcSet={cover.srcSet}
+                    sizes="(min-width: 768px) 560px, 100vw"
+                    alt={cover.alt}
+                    width="800"
+                    height="594"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover object-[50%_60%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                />
+                <span className="absolute left-4 top-4 rounded-full bg-[#e9b98a] px-3 py-1 font-dm text-[11px] font-bold uppercase tracking-[0.18em] text-[#1f3a32]">
+                    Upcoming
+                </span>
             </div>
-        </div>
+            <div className="p-6 md:p-10 flex flex-col justify-center">
+                <p className="font-italiana text-[2.75rem] md:text-6xl leading-[0.95]">{name}</p>
+                <p className="mt-3 font-dm text-[15px] text-[#e9b98a]">{places}</p>
+                <p className="mt-2 font-dm text-[15px] text-[#f5eedf]/85">{dates.replace(' to ', '–')} · {length}</p>
+                <span className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-rust px-6 py-3 font-dm text-sm font-semibold text-white">
+                    See the full itinerary <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+            </div>
+        </Link>
     );
 }
