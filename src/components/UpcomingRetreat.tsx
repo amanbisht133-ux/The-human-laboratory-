@@ -10,7 +10,7 @@ export default function UpcomingRetreat({ className = '' }: { className?: string
         <Link
             to={UK_PATH}
             onClick={() => trackPixelCustom('UpcomingRetreatTap', { content_name: 'Uttarakhand Retreat' })}
-            className={`group block rounded-[1.75rem] overflow-hidden bg-[#1f3a32] text-[#f5eedf] md:grid md:grid-cols-[1.25fr_1fr] shadow-[0_30px_60px_-36px_rgba(0,0,0,0.7)] ${className}`}
+            className={`group block rounded-[1.75rem] overflow-hidden bg-forest text-ivory md:grid md:grid-cols-[1.25fr_1fr] shadow-[0_30px_60px_-36px_rgba(0,0,0,0.7)] ${className}`}
         >
             <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[26rem] overflow-hidden md:order-2">
                 <img
@@ -23,15 +23,15 @@ export default function UpcomingRetreat({ className = '' }: { className?: string
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover object-[50%_60%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-[#e9b98a] px-3 py-1 font-dm text-[11px] font-bold uppercase tracking-[0.18em] text-[#1f3a32]">
+                <span className="absolute left-4 top-4 rounded-full border border-gold/70 bg-forest/70 backdrop-blur px-3 py-1 font-manrope text-[10.5px] font-semibold uppercase tracking-[0.22em] text-gold">
                     Upcoming
                 </span>
             </div>
             <div className="p-6 md:p-10 flex flex-col justify-center">
-                <p className="font-italiana text-[2.75rem] md:text-6xl leading-[0.95]">{name}</p>
-                <p className="mt-3 font-dm text-[15px] text-[#e9b98a]">{places}</p>
-                <p className="mt-2 font-dm text-[15px] text-[#f5eedf]/85">{dates.replace(' to ', '–')} · {length}</p>
-                <span className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-rust px-6 py-3 font-dm text-sm font-semibold text-white">
+                <p className="font-cormorant font-medium text-[2.9rem] md:text-6xl leading-[0.95]">{name}</p>
+                <p className="mt-3 font-cormorant italic text-[1.35rem] text-gold">{places}</p>
+                <p className="mt-2 font-manrope text-[14px] text-ivory/80">{dates.replace(' to ', '–')} · {length}</p>
+                <span className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-gold px-6 py-3 font-manrope text-[13.5px] font-semibold tracking-wide text-forest">
                     See the full itinerary <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
             </div>

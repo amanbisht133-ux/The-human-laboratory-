@@ -20,6 +20,17 @@
   --font-dm: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-work: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   --font-crimson: "Crimson Pro", Georgia, serif;
+
+  /* Sneh Retreats: Uttarakhand page palette and type */
+  --color-ivory: #f8f3ea;
+  --color-ivory-deep: #efe6d6;
+  --color-forest: #14302a;
+  --color-forest-soft: #1e4038;
+  --color-gold: #c9a46a;
+  --color-gold-deep: #94703d;
+  --color-ink-soft: #2a2622;
+  --font-cormorant: "Cormorant Garamond", "Italiana", Georgia, serif;
+  --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Keep in-page jumps clear of the sticky header */
