@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Plus, X } from 'lucide-react';
 import caliLogo from '../components/images/CALI@2x.webp';
-import { retreat, retreatStops, RETREAT_PATH, MOUNTAIN_WAITLIST_URL, SNEH_RETREATS, SNEH_PATH, RETREAT_MOMENTS } from '../data/goaRetreat';
+import { retreat, retreatStops, RETREAT_PATH, SNEH_RETREATS, SNEH_PATH, RETREAT_MOMENTS } from '../data/goaRetreat';
+import { UK_PATH } from '../data/uttarakhandRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { trackPixelEvent } from '../lib/metaPixel';
@@ -106,18 +107,16 @@ function DetailAccordion({ kicker, title, summary, open, onToggle, children }: {
 }
 
 // The Goa retreat is over: every call to action now points to the next
-// Sneh Retreats edition, in the mountains.
+// Sneh Retreats edition, the Uttarakhand Retreat (24–29 March 2027).
 function WaitlistButton({ className = '' }: { className?: string }) {
     return (
-        <a
-            href={MOUNTAIN_WAITLIST_URL}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackPixelEvent('Lead', { content_name: 'Mountain Retreat Waitlist' })}
+        <Link
+            to={UK_PATH}
+            onClick={() => trackPixelEvent('ViewContent', { content_name: 'Uttarakhand Retreat from Goa page' })}
             className={`btn-rust px-8 py-4 whitespace-nowrap ${className}`}
         >
-            Get early access <ArrowUpRight size={16} />
-        </a>
+            See the next retreat <ArrowUpRight size={16} />
+        </Link>
     );
 }
 
@@ -221,7 +220,7 @@ export default function GoaRetreat() {
                     </h1>
                     <span className="mt-6 h-px w-12 bg-rust"></span>
                     <Label className="mt-5 text-espresso/80">{retreat.tagline}</Label>
-                    <p className="mt-6 max-w-md text-[15px] leading-relaxed text-espresso/80">Our Goa retreat, {retreat.dates}, is done. Thank you to everyone who came. Next, we head to the mountains.</p>
+                    <p className="mt-6 max-w-md text-[15px] leading-relaxed text-espresso/80">Our Goa retreat, {retreat.dates}, is done. Thank you to everyone who came. Next, we head to Uttarakhand, 24–29 March 2027.</p>
                     <WaitlistButton className="mt-6 !px-7 !py-3.5" />
                 </div>
 
@@ -377,8 +376,8 @@ export default function GoaRetreat() {
                         <div className="relative p-7 md:p-10 flex flex-col md:flex-row md:items-end gap-6">
                             <div className="flex-1">
                                 <Label className="text-rust-light">{SNEH_RETREATS} · Up next</Label>
-                                <p className="mt-3 font-italiana text-5xl md:text-6xl leading-none">Into the Mountains</p>
-                                <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/80">Training, yoga, treks and slow mountain evenings. Dates are being finalised. Get early access and we'll message you first.</p>
+                                <p className="mt-3 font-italiana text-5xl md:text-6xl leading-none">Uttarakhand Retreat</p>
+                                <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/80">Rishikesh, Mussoorie and Dehradun, 24–29 March 2027. Six days of yoga, calisthenics, breathwork and time by the Ganga.</p>
                             </div>
                             <WaitlistButton />
                         </div>
@@ -547,7 +546,7 @@ export default function GoaRetreat() {
 
                     <div className="mt-16 pt-5 border-t border-espresso/15 flex flex-wrap items-center justify-between gap-4 text-taupe">
                         <span className="brochure-label !tracking-[0.25em]">{retreat.footer}</span>
-                        <a href={MOUNTAIN_WAITLIST_URL} target="_blank" rel="noreferrer" className="brochure-label !tracking-[0.25em] text-rust hover:text-espresso transition-colors">Next: the mountains ↗</a>
+                        <Link to={UK_PATH} className="brochure-label !tracking-[0.25em] text-rust hover:text-espresso transition-colors">Next: Uttarakhand ↗</Link>
                     </div>
                 </div>
             </section>

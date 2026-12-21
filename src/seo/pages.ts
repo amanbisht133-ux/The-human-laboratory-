@@ -365,7 +365,7 @@ const extraPages: PageMeta[] = [
         path: '/goa-retreat',
         name: 'Strength & Stillness, Goa',
         title: 'Strength & Stillness Goa Retreat | Sneh Retreats',
-        description: 'Sneh Retreats: our Goa retreat (10–13 Dec 2026) of calisthenics, yoga, breathwork and sound baths by the sea. Next up: a retreat in the mountains.',
+        description: 'Sneh Retreats: our Goa retreat (10–13 Dec 2026) of calisthenics, yoga, breathwork and sound baths by the sea. Next: Uttarakhand, March 2027.',
         h1: 'Strength & Stillness',
         image: '/images/goa/cover.jpg',
         lastmod: UPDATED,

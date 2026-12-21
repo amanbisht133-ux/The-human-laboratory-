@@ -35,7 +35,9 @@ function Heading({ kicker, children, light = false, center = false }: { kicker: 
     );
 }
 
-function Img({ photo, sizes = '100vw', className = '', eager = false }: { photo: UkPhoto; sizes?: string; className?: string; eager?: boolean }) {
+// lazy=false for images inside the sideways-scrolling day row: iPhone Safari can fail to
+// load lazy images that start off-screen inside a horizontal scroller.
+function Img({ photo, sizes = '100vw', className = '', eager = false, lazy = true }: { photo: UkPhoto; sizes?: string; className?: string; eager?: boolean; lazy?: boolean }) {
     const [w, h] = sizeOf(photo.src);
     return (
         <img
@@ -45,7 +47,8 @@ function Img({ photo, sizes = '100vw', className = '', eager = false }: { photo:
             alt={photo.alt}
             width={w}
             height={h}
-            loading={eager ? 'eager' : 'lazy'}
+            loading={eager || !lazy ? 'eager' : 'lazy'}
+            decoding="async"
             fetchPriority={eager ? 'high' : undefined}
             className={className}
         />
@@ -222,7 +225,7 @@ export default function UttarakhandRetreat() {
                         {r.days.map((day, i) => (
                             <li key={day.label} className="snap-start shrink-0 w-[82%] sm:w-[48%] md:w-auto rounded-[1.5rem] bg-white/70 border border-forest/10 overflow-hidden flex flex-col">
                                 <div className="relative aspect-[16/9] overflow-hidden">
-                                    <Img photo={day.photo} sizes="(min-width: 768px) 360px, 82vw" className="absolute inset-0 h-full w-full object-cover" />
+                                    <Img photo={day.photo} lazy={false} sizes="(min-width: 768px) 360px, 82vw" className="absolute inset-0 h-full w-full object-cover" />
                                     <span className="absolute left-4 top-4 rounded-full bg-forest/85 px-3 py-1 font-manrope text-[10.5px] font-semibold uppercase tracking-[0.2em] text-gold">Day {String(i + 1).padStart(2, '0')}</span>
                                 </div>
                                 <div className="p-5 md:p-6 flex-1">
