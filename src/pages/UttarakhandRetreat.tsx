@@ -106,7 +106,7 @@ function PriceBlock() {
                     <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Choose your plan">
                         <button type="button" className={chip(early)} onClick={() => setEarly(true)}>Early bird</button>
                         <button type="button" className={chip(!early)} onClick={() => setEarly(false)}>Regular</button>
-                        <span className="w-2" aria-hidden="true" />
+                        <span className="basis-full h-0" aria-hidden="true" />
                         <button type="button" className={chip(count === 4)} onClick={() => setCount(4)}>4 instalments</button>
                         <button type="button" className={chip(count === 5)} onClick={() => setCount(5)}>5 instalments</button>
                     </div>
