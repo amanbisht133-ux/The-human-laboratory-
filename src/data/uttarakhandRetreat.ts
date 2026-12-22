@@ -208,7 +208,7 @@ export const ukRetreat = {
 };
 
 // What each stop on the illustrated map is, shown in a pop-up when it is tapped.
-// Keys match data-stop in src/assets/uttarakhand-map.svg (d<day>-<stop>).
+// Keys are d<day>-<stop>; ukPlaces below groups them by place for the map.
 // Timings and inclusions come from the itinerary; the rest only explains what
 // each activity or place is.
 export type UkStop = { day: string; time: string; title: string; image?: string; what: string; points: string[]; note: string };
@@ -347,6 +347,35 @@ export const ukStops: Record<string, UkStop> = {
         note: 'Please book flights after 4 PM.',
     },
 };
+
+/* ---------- The one-screen map ---------- */
+/** x and y are positions on the 390 x 430 map in UttarakhandMap.tsx. */
+export const ukPlaces: { name: string; days: string; nights: string; intro: string; image: string; thumb: string; x: number; y: number; label: 'right' | 'below'; stops: string[] }[] = [
+    {
+        name: 'Rishikesh', days: 'Day 1', nights: '1 night at a resort', x: 236, y: 350, label: 'right',
+        intro: 'We arrive by the Ganga, settle in and meet each other.',
+        image: `${I}/day1-aarti-800.jpg`, thumb: `${I}/map/aarti.jpg`,
+        stops: ['d1-1', 'd1-2', 'd1-3', 'd1-4', 'd2-1'],
+    },
+    {
+        name: 'Riverside camp', days: 'Day 2, Shivpuri side', nights: '1 night camping', x: 300, y: 186, label: 'below',
+        intro: 'We raft down the Ganga and sleep at a camp by the river.',
+        image: `${I}/day2-rafting-800.jpg`, thumb: `${I}/map/rafting.jpg`,
+        stops: ['d2-2', 'd2-3', 'd2-4', 'd3-1'],
+    },
+    {
+        name: 'Mussoorie', days: 'Day 3 and 4', nights: '2 nights at a hotel', x: 84, y: 84, label: 'right',
+        intro: 'We drive up to the hills for slow walks, a morning hike and sunset.',
+        image: `${I}/day3-mussoorie-800.jpg`, thumb: `${I}/map/mussoorie.jpg`,
+        stops: ['d3-2', 'd3-3', 'd4-1', 'd4-2', 'd4-3', 'd5-1'],
+    },
+    {
+        name: 'Dehradun', days: 'Day 5 and 6', nights: '1 night', x: 84, y: 222, label: 'below',
+        intro: 'We come back down for a cave walk, cacao, dance and goodbyes.',
+        image: `${I}/day5-robbers-cave-800.jpg`, thumb: `${I}/map/cave.jpg`,
+        stops: ['d5-2', 'd5-3', 'd5-4', 'd6-1', 'd6-2', 'd6-3', 'd6-4'],
+    },
+];
 
 /* ---------- Price and instalments ---------- */
 export const ukPricing = {

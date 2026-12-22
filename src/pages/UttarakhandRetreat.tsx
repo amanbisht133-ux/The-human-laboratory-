@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Download, MessageCircle, Phone, X } from 'lucide-react';
-import ukMap from '../assets/uttarakhand-map.svg?raw';
+import { Check, Download, X } from 'lucide-react';
+import RegisterTab from '../components/RegisterTab';
 import RegistrationModal from '../components/RegistrationModal';
+import UttarakhandMap from '../components/UttarakhandMap';
 import { business } from '../data/business';
 import { SNEH_PATH, SNEH_RETREATS } from '../data/goaRetreat';
-import { SNEH_INSTAGRAM, UK_PATH, UK_PDF, UK_WHATSAPP_URL, ukPricing, ukRetreat, ukStops, type UkPhoto } from '../data/uttarakhandRetreat';
+import { SNEH_INSTAGRAM, UK_PATH, UK_PDF, ukPricing, ukRetreat, type UkPhoto } from '../data/uttarakhandRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { trackPixelCustom, trackPixelEvent } from '../lib/metaPixel';
@@ -14,12 +15,11 @@ import imageSizes from '../data/imageSizes.json';
 
 // Sneh Retreats: Uttarakhand Retreat page, built from the itinerary PDF.
 // Look: warm ivory and deep forest green, thin gold accents, Cormorant Garamond
-// headings with Manrope text. Phone first. "Register" opens the Tally form in a
-// pop-up on this page; WhatsApp is the second option under it.
+// headings with Manrope text. Phone first. Registering lives only in the tab fixed
+// to the right edge (RegisterTab), which opens the Tally form in a pop-up.
 
 const sizeOf = (src: string) => (imageSizes as Record<string, number[]>)[src] ?? [];
 
-const trackWhatsApp = (where: string) => trackPixelEvent('Lead', { content_name: 'Uttarakhand Retreat WhatsApp', placement: where });
 const trackCall = (where: string) => trackPixelEvent('Contact', { content_name: 'Uttarakhand Retreat Call', placement: where });
 const trackPdf = (where: string) => trackPixelCustom('ItineraryDownload', { content_name: 'Uttarakhand Retreat PDF', placement: where });
 
@@ -56,46 +56,10 @@ function Img({ photo, sizes = '100vw', className = '', eager = false, lazy = tru
     );
 }
 
-const BTN = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-manrope text-[14px] font-semibold tracking-wide transition-colors';
-
-/** Main button: opens the registration form on this page. */
-function RegisterButton({ onClick, light = false, className = '' }: { onClick: () => void; light?: boolean; className?: string }) {
-    return (
-        <button type="button" onClick={onClick} className={`${BTN} ${light ? 'bg-gold text-forest hover:bg-ivory' : 'bg-forest text-ivory hover:bg-forest-soft'} ${className}`}>
-            Register <ArrowRight size={17} aria-hidden="true" />
-        </button>
-    );
-}
-
-/** Second option, always placed under Register on a dark background. */
-function WhatsAppButton({ where, className = '' }: { where: string; className?: string }) {
-    return (
-        <a
-            href={UK_WHATSAPP_URL}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackWhatsApp(where)}
-            className={`${BTN} border border-ivory/35 text-ivory hover:border-gold hover:text-gold ${className}`}
-        >
-            <MessageCircle size={17} aria-hidden="true" /> Register on WhatsApp
-        </a>
-    );
-}
-
-/** Register with WhatsApp under it. */
-function RegisterActions({ where, onRegister, className = '' }: { where: string; onRegister: (where: string) => void; className?: string }) {
-    return (
-        <div className={`flex w-full max-w-sm flex-col gap-3 ${className}`}>
-            <RegisterButton light onClick={() => onRegister(where)} />
-            <WhatsAppButton where={where} />
-        </div>
-    );
-}
-
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 
 /* Price, early-bird offer and an instalment picker with a progress line. */
-function PriceBlock({ onRegister }: { onRegister: (where: string) => void }) {
+function PriceBlock() {
     const P = ukPricing;
     const [early, setEarly] = useState(true);
     const [count, setCount] = useState<4 | 5>(4);
@@ -145,7 +109,6 @@ function PriceBlock({ onRegister }: { onRegister: (where: string) => void }) {
                     </ol>
                     <p className="mt-5 font-manrope text-[11.5px] text-ink-soft/55">Dates are a suggestion. Book with your first instalment and we’ll fix your dates together on WhatsApp.</p>
                 </div>
-                <RegisterActions where="price" onRegister={onRegister} className="mt-8" />
             </div>
         </section>
     );
@@ -155,86 +118,21 @@ export default function UttarakhandRetreat() {
     usePageMeta(UK_PATH);
     useReveal();
 
-    // Sticky phone bar appears once the hero buttons have scrolled away.
     const heroRef = useRef<HTMLElement>(null);
-    const [showBar, setShowBar] = useState(false);
-    useEffect(() => {
-        const el = heroRef.current;
-        if (!el) return;
-        const observer = new IntersectionObserver(([entry]) => setShowBar(!entry.isIntersecting), { threshold: 0 });
-        observer.observe(el);
-        return () => observer.disconnect();
-    }, []);
-
-    // Map stop whose pop-up is open (key from data-stop in the SVG), or null
-    const [stopKey, setStopKey] = useState<string | null>(null);
-    const stop = stopKey ? ukStops[stopKey] : null;
-    useEffect(() => {
-        if (!stopKey) return;
-        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setStopKey(null); };
-        document.addEventListener('keydown', onKey);
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.removeEventListener('keydown', onKey);
-            document.body.style.overflow = '';
-        };
-    }, [stopKey]);
-    const stopFromEvent = (target: EventTarget) => (target as Element).closest?.('[data-stop]')?.getAttribute('data-stop') ?? null;
-    const openStop = (key: string | null) => {
-        if (!key) return;
-        trackPixelCustom('RetreatMapStop', { content_name: 'Uttarakhand Retreat', stop: key });
-        setStopKey(key);
-    };
 
     // Registration form pop-up
     const [formOpen, setFormOpen] = useState(false);
-    const openForm = (where: string) => {
-        trackPixelCustom('RegisterOpen', { content_name: 'Uttarakhand Retreat', placement: where });
+    const openForm = () => {
+        trackPixelCustom('RegisterOpen', { content_name: 'Uttarakhand Retreat' });
         setFormOpen(true);
     };
 
     const r = ukRetreat;
 
     return (
-        <div className="bg-ivory text-ink-soft font-manrope overflow-x-hidden pb-24 md:pb-0">
+        <div className="bg-ivory text-ink-soft font-manrope overflow-x-hidden">
             {formOpen && <RegistrationModal onClose={() => setFormOpen(false)} />}
-            {stop && (
-                <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="stop-title">
-                    <div className="absolute inset-0 bg-forest/75 backdrop-blur-sm" onClick={() => setStopKey(null)}></div>
-                    <div className="relative w-full sm:max-w-md max-h-[88svh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-[1.75rem] bg-ivory shadow-2xl">
-                        <button
-                            onClick={() => setStopKey(null)}
-                            aria-label="Close"
-                            autoFocus
-                            className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-forest/85 text-ivory"
-                        >
-                            <X size={19} />
-                        </button>
-                        {stop.image ? (
-                            <img src={stop.image} alt="" className="h-56 w-full object-cover" />
-                        ) : (
-                            <div className="h-20 w-full bg-forest"></div>
-                        )}
-                        <div className="p-6 pb-8">
-                            <Kicker>{stop.day} · {stop.time}</Kicker>
-                            <h3 id="stop-title" className="mt-2 font-cormorant font-medium text-[2.3rem] leading-[1.05] text-forest">{stop.title}</h3>
-                            <p className="mt-4 text-[15px] leading-relaxed text-ink-soft/85">{stop.what}</p>
-                            <ul className="mt-5 space-y-2.5 border-t border-forest/10 pt-5">
-                                {stop.points.map(pt => (
-                                    <li key={pt} className="flex gap-3 text-[14.5px] leading-snug">
-                                        <span aria-hidden="true" className="mt-[0.5rem] h-px w-3 shrink-0 bg-gold-deep"></span>
-                                        <span>{pt}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                            <p className="mt-5 rounded-2xl bg-ivory-deep/70 px-4 py-3 text-[13.5px] leading-relaxed">
-                                <span className="font-semibold text-gold-deep">Good to know · </span>{stop.note}
-                            </p>
-                            <button onClick={() => setStopKey(null)} className={`${BTN} mt-6 w-full bg-forest text-ivory`}>Back to the map</button>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <RegisterTab heroRef={heroRef} onRegister={openForm} />
 
             <Link to={SNEH_PATH} className="block bg-forest text-ivory/85 px-4 py-3 text-center hover:text-gold transition-colors">
                 <span className="font-manrope text-[11px] font-semibold uppercase tracking-[0.24em]">← {SNEH_RETREATS} · All retreats</span>
@@ -242,36 +140,26 @@ export default function UttarakhandRetreat() {
 
             {/* Hero: photo first, words below it, so nothing sits on the people in the raft */}
             <section ref={heroRef} className="md:grid md:grid-cols-[1fr_1.15fr] md:items-stretch">
-                <div className="md:order-2 relative aspect-[4/3] md:aspect-auto md:min-h-[40rem] overflow-hidden">
+                <div className="md:order-2 relative aspect-[3/2] md:aspect-auto md:min-h-[34rem] overflow-hidden">
                     <Img photo={r.cover} eager sizes="(min-width: 768px) 55vw, 100vw" className="absolute inset-0 h-full w-full object-cover object-[45%_55%]" />
                 </div>
-                <div className="bg-forest text-ivory px-6 pt-9 pb-11 md:px-14 md:py-16 flex flex-col justify-center">
+                <div className="bg-forest text-ivory px-6 pt-6 pb-7 md:px-14 md:py-16 flex flex-col justify-center">
                     <div className="flex items-center gap-3">
                         <span className="rounded-full border border-gold/60 px-3 py-1 font-manrope text-[10.5px] font-semibold uppercase tracking-[0.22em] text-gold">Upcoming</span>
                         <span className="font-manrope text-[13px] text-ivory/65">{SNEH_RETREATS}</span>
                     </div>
-                    <h1 className="mt-5 font-cormorant font-medium text-[3.6rem] md:text-[5.2rem] leading-[0.95]">{r.name}</h1>
-                    <p className="mt-4 font-cormorant italic text-[1.45rem] md:text-2xl text-gold">{r.places}</p>
-                    <div className="mt-6 flex items-center gap-4 font-manrope text-[14px] text-ivory/85">
+                    <h1 className="mt-4 font-cormorant font-medium text-[11.6vw] sm:text-[3.6rem] md:text-[5.2rem] leading-[0.95]">{r.name}</h1>
+                    <p className="mt-2 font-cormorant italic text-[1.35rem] md:mt-4 md:text-2xl text-gold">{r.places}</p>
+                    <div className="mt-4 md:mt-6 flex items-center gap-4 font-manrope text-[14px] text-ivory/85">
                         <span>{r.dates}</span>
                         <span aria-hidden="true" className="h-4 w-px bg-ivory/30"></span>
                         <span>{r.length}</span>
                     </div>
-                    <RegisterActions where="hero" onRegister={openForm} className="mt-9" />
-                    <a
-                        href={UK_PDF}
-                        target="_blank"
-                        rel="noopener"
-                        onClick={() => trackPdf('hero')}
-                        className="mt-3 inline-flex min-h-11 max-w-sm items-center justify-center gap-2 font-manrope text-[13.5px] text-ivory/75 hover:text-gold"
-                    >
-                        <Download size={15} aria-hidden="true" /> Download itinerary (PDF)
-                    </a>
                 </div>
             </section>
 
             {/* Welcome note */}
-            <section className="px-6 py-16 md:py-28">
+            <section className="px-6 pt-9 pb-11 md:py-24">
                 <div className="max-w-2xl mx-auto text-center reveal">
                     <Kicker>A note from us</Kicker>
                     <h2 className="mt-3 font-cormorant font-medium text-[2.6rem] md:text-6xl leading-[1.02] text-forest">{r.welcome.title}</h2>
@@ -284,22 +172,11 @@ export default function UttarakhandRetreat() {
                 </div>
             </section>
 
-            {/* Route map (src/assets/uttarakhand-map.svg, generated); each stop opens a pop-up */}
-            <section className="bg-forest text-ivory px-6 pt-16 pb-14 md:pt-24 md:pb-20" id="six-days" aria-label="The 6 days at a glance">
-                <div className="max-w-5xl mx-auto">
-                    <Heading kicker="Rishikesh · Mussoorie · Dehradun" light center>The journey</Heading>
-                    <p className="mt-4 text-center font-manrope text-[14px] text-ivory/65 reveal">Tap any stop to see what it is.</p>
-                    <div
-                        className="mt-8 -mx-6 sm:mx-auto max-w-md reveal"
-                        onClick={e => openStop(stopFromEvent(e.target))}
-                        onKeyDown={e => {
-                            if (e.key !== 'Enter' && e.key !== ' ') return;
-                            const k = stopFromEvent(e.target);
-                            if (k) { e.preventDefault(); openStop(k); }
-                        }}
-                        dangerouslySetInnerHTML={{ __html: ukMap }}
-                    />
-                </div>
+            {/* The whole trip on one screen; each place opens a sheet with what happens there */}
+            <section className="bg-forest text-ivory px-3 pt-10 pb-10 md:px-6 md:py-20" id="six-days" aria-label="The journey on a map">
+                <h2 className="text-center font-cormorant text-[2.6rem] font-medium leading-[1.02] md:text-6xl">The journey</h2>
+                <p className="mb-5 mt-2 text-center font-manrope text-[14px] text-ivory/70 md:mb-8">Tap a place to see what we do there.</p>
+                <UttarakhandMap />
             </section>
 
             {/* Day by day: every timing shown openly, three days per row (swipe on phones) */}
@@ -332,7 +209,7 @@ export default function UttarakhandRetreat() {
                 </div>
             </section>
 
-            <PriceBlock onRegister={openForm} />
+            <PriceBlock />
 
             {/* Daily practice */}
             <section className="bg-forest text-ivory px-4 md:px-6 py-16 md:py-24">
@@ -426,7 +303,6 @@ export default function UttarakhandRetreat() {
                 <div className="px-6 pt-4 pb-16 md:pb-24 text-center">
                     <p className="font-cormorant italic text-[2.4rem] md:text-5xl leading-tight">Questions? Call or WhatsApp</p>
                     <a href={business.phoneHref} onClick={() => trackCall('closing number')} className="mt-2 inline-block font-manrope text-xl font-semibold tracking-wide text-gold">88267 62234</a>
-                    <RegisterActions where="closing" onRegister={openForm} className="mt-8 mx-auto" />
                     <div className="mt-6 flex flex-col sm:flex-row sm:justify-center items-center gap-x-8 gap-y-3 text-[14px]">
                         <a href={SNEH_INSTAGRAM} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center text-ivory/75 hover:text-gold">@snehretreats</a>
                         <a href={UK_PDF} target="_blank" rel="noopener" onClick={() => trackPdf('closing')} className="min-h-11 inline-flex items-center gap-2 text-ivory/75 hover:text-gold">
@@ -435,43 +311,6 @@ export default function UttarakhandRetreat() {
                     </div>
                 </div>
             </section>
-
-            {/* Sticky phone bar, shown after the hero */}
-            <div
-                className={`md:hidden fixed inset-x-0 bottom-0 z-50 border-t border-forest/10 bg-ivory/95 backdrop-blur px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${showBar ? 'translate-y-0' : 'translate-y-full'}`}
-                aria-hidden={!showBar}
-            >
-                <div className="flex gap-2.5">
-                    <button
-                        type="button"
-                        tabIndex={showBar ? 0 : -1}
-                        onClick={() => openForm('sticky bar')}
-                        className={`${BTN} flex-1 bg-forest text-ivory px-4`}
-                    >
-                        Register <ArrowRight size={17} aria-hidden="true" />
-                    </button>
-                    <a
-                        href={UK_WHATSAPP_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        tabIndex={showBar ? 0 : -1}
-                        onClick={() => trackWhatsApp('sticky bar')}
-                        aria-label="Register on WhatsApp"
-                        className="size-12 shrink-0 rounded-full border border-forest/25 flex items-center justify-center text-forest"
-                    >
-                        <MessageCircle size={19} aria-hidden="true" />
-                    </a>
-                    <a
-                        href={business.phoneHref}
-                        tabIndex={showBar ? 0 : -1}
-                        onClick={() => trackCall('sticky bar')}
-                        aria-label="Call 88267 62234"
-                        className="size-12 shrink-0 rounded-full border border-forest/25 flex items-center justify-center text-forest"
-                    >
-                        <Phone size={19} aria-hidden="true" />
-                    </a>
-                </div>
-            </div>
         </div>
     );
 }
