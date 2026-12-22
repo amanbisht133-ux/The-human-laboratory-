@@ -36,7 +36,7 @@ export default function RegistrationModal({ onClose }: { onClose: () => void }) 
                         <X size={20} />
                     </button>
                 </div>
-                <div className="relative min-h-0 flex-1">
+                <div className="relative min-h-0 flex-1 px-3 sm:px-6">
                     {!loaded && (
                         <p className="absolute inset-0 flex items-center justify-center px-6 text-center font-manrope text-[14px] text-ivory/70">
                             <span>Opening the form… <a href={UK_FORM_URL} target="_blank" rel="noreferrer" className="underline hover:text-gold">Not loading? Open it here</a></span>
