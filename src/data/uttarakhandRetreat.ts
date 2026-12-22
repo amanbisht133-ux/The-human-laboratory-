@@ -343,3 +343,16 @@ export const ukStops: Record<string, UkStop> = {
         note: 'Please book flights after 4 PM.',
     },
 };
+
+/* ---------- Price and instalments ---------- */
+export const ukPricing = {
+    price: 55000,
+    earlyBird: 52000,
+    earlyBirdSeats: 8,
+    lastInstalment: '15 March 2027',
+    // Suggested dates; guests can start whenever they like, last one by 15 March.
+    plans: {
+        4: ['31 Dec', '31 Jan', '28 Feb', '15 Mar'],
+        5: ['31 Dec', '20 Jan', '10 Feb', '28 Feb', '15 Mar'],
+    } as Record<4 | 5, string[]>,
+};

@@ -237,6 +237,10 @@ const uttarakhandEventSchema = {
         { '@type': 'Place', name: 'Dehradun', address: { '@type': 'PostalAddress', addressLocality: 'Dehradun', addressRegion: 'Uttarakhand', addressCountry: 'IN' } },
     ],
     organizer: { '@type': 'Organization', name: 'Sneh Retreats by Calisthenics Lab India', url: abs('/sneh-retreats') },
+    offers: [
+        { '@type': 'Offer', name: 'Early bird (first 8 bookings)', price: 52000, priceCurrency: 'INR', availability: 'https://schema.org/LimitedAvailability', url: abs('/retreats/uttarakhand-2027') },
+        { '@type': 'Offer', name: 'Regular', price: 55000, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: abs('/retreats/uttarakhand-2027') },
+    ],
 };
 
 const UPDATED = '2026-11-24';

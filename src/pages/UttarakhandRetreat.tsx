@@ -5,7 +5,7 @@ import { Check, Download, MessageCircle, Phone, X } from 'lucide-react';
 import ukMap from '../assets/uttarakhand-map.svg?raw';
 import { business } from '../data/business';
 import { SNEH_PATH, SNEH_RETREATS } from '../data/goaRetreat';
-import { SNEH_INSTAGRAM, UK_PATH, UK_PDF, UK_WHATSAPP_URL, ukRetreat, ukStops, type UkPhoto } from '../data/uttarakhandRetreat';
+import { SNEH_INSTAGRAM, UK_PATH, UK_PDF, UK_WHATSAPP_URL, ukPricing, ukRetreat, ukStops, type UkPhoto } from '../data/uttarakhandRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import { trackPixelCustom, trackPixelEvent } from '../lib/metaPixel';
@@ -68,6 +68,66 @@ function WhatsAppButton({ where, light = false, className = '' }: { where: strin
         >
             <MessageCircle size={17} aria-hidden="true" /> Reserve on WhatsApp
         </a>
+    );
+}
+
+
+const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
+
+/* Price, early-bird offer and an instalment picker with a progress line. */
+function PriceBlock() {
+    const P = ukPricing;
+    const [early, setEarly] = useState(true);
+    const [count, setCount] = useState<4 | 5>(4);
+    const total = early ? P.earlyBird : P.price;
+    const each = Math.round(total / count);
+    const dates = P.plans[count];
+    const chip = (on: boolean) =>
+        `min-h-10 rounded-full px-4 font-manrope text-[12.5px] font-semibold transition-colors ${on ? 'bg-forest text-ivory' : 'bg-white text-forest border border-forest/15'}`;
+    return (
+        <section className="px-6 pb-16 md:pb-24" id="price" aria-label="Price and instalments">
+            <div className="max-w-3xl mx-auto rounded-[1.75rem] bg-forest text-ivory p-6 md:p-10">
+                <p className="font-manrope text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">The investment</p>
+                <div className="mt-4 grid gap-5 md:grid-cols-2 md:gap-8">
+                    <div>
+                        <p className="font-cormorant text-[3rem] leading-none">{inr(P.earlyBird)}</p>
+                        <p className="mt-2 font-manrope text-[13px] text-ivory/75">Early bird · first {P.earlyBirdSeats} bookings only</p>
+                    </div>
+                    <div className="md:border-l md:border-ivory/15 md:pl-8">
+                        <p className="font-cormorant text-[2.1rem] leading-none text-ivory/80">{inr(P.price)}</p>
+                        <p className="mt-2 font-manrope text-[13px] text-ivory/60">Regular price, after the first {P.earlyBirdSeats}</p>
+                    </div>
+                </div>
+                <p className="mt-4 font-manrope text-[12px] text-ivory/50">Per person, twin sharing, + GST. Everything in “What’s included” is covered.</p>
+
+                <div className="mt-8 rounded-[1.25rem] bg-ivory text-ink-soft p-5 md:p-7">
+                    <h3 className="font-cormorant text-[1.75rem] leading-tight text-forest">Pay in easy instalments</h3>
+                    <p className="mt-1.5 font-manrope text-[13.5px] text-ink-soft/75">Split it into 4 or 5 parts. Start whenever you like; the last one is due by {P.lastInstalment}.</p>
+                    <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Choose your plan">
+                        <button type="button" className={chip(early)} onClick={() => setEarly(true)}>Early bird</button>
+                        <button type="button" className={chip(!early)} onClick={() => setEarly(false)}>Regular</button>
+                        <span className="w-2" aria-hidden="true" />
+                        <button type="button" className={chip(count === 4)} onClick={() => setCount(4)}>4 instalments</button>
+                        <button type="button" className={chip(count === 5)} onClick={() => setCount(5)}>5 instalments</button>
+                    </div>
+                    <p className="mt-5 font-manrope text-[14px]"><span className="font-cormorant text-[2rem] text-forest align-middle">{inr(each)}</span> <span className="text-ink-soft/70">× {count} instalments</span></p>
+
+                    {/* Progress line: each dot is one instalment paid */}
+                    <ol className="relative mt-6 flex justify-between">
+                        <span className="absolute left-3 right-3 top-3 h-px bg-forest/20" aria-hidden="true" />
+                        {dates.map((d, i) => (
+                            <li key={d} className="relative z-10 flex w-14 flex-col items-center text-center">
+                                <span className={`flex h-6 w-6 items-center justify-center rounded-full font-manrope text-[11px] font-bold ${i === dates.length - 1 ? 'bg-gold text-forest' : 'bg-forest text-ivory'}`}>{i + 1}</span>
+                                <span className="mt-2 font-manrope text-[11px] font-semibold text-forest">{d}</span>
+                                <span className="font-manrope text-[10.5px] text-ink-soft/60">{i === dates.length - 1 ? 'All done' : `${i + 1} of ${count} paid`}</span>
+                            </li>
+                        ))}
+                    </ol>
+                    <p className="mt-5 font-manrope text-[11.5px] text-ink-soft/55">Dates are a suggestion. Book with your first instalment and we’ll fix your dates together on WhatsApp.</p>
+                </div>
+                <WhatsAppButton where="price" light className="mt-8 w-full md:w-auto" />
+            </div>
+        </section>
     );
 }
 
@@ -245,6 +305,8 @@ export default function UttarakhandRetreat() {
                     </ol>
                 </div>
             </section>
+
+            <PriceBlock />
 
             {/* Daily practice */}
             <section className="bg-forest text-ivory px-4 md:px-6 py-16 md:py-24">
