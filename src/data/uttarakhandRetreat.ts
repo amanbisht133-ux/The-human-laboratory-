@@ -7,8 +7,12 @@ export const UK_PDF = '/retreats/Sneh-Retreats-Uttarakhand-Itinerary.pdf';
 export const SNEH_INSTAGRAM = 'https://www.instagram.com/snehretreats';
 
 export const UK_WHATSAPP_URL = `https://wa.me/918826762234?text=${encodeURIComponent(
-    "Hi! I'd like to know more about the Sneh Retreats Uttarakhand Retreat, 24–29 March 2027."
+    'Hi, I want to register for the Uttarakhand retreat.'
 )}`;
+
+/** Tally form "Sneh Retreats – Uttarakhand Registration", opened in a pop-up on the page. */
+export const UK_FORM_URL = 'https://tally.so/r/laR6qX';
+export const UK_FORM_EMBED_URL = 'https://tally.so/embed/laR6qX?alignLeft=1';
 
 const I = '/images/sneh/uttarakhand-2027';
 

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Download, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowRight, Check, Download, MessageCircle, Phone, X } from 'lucide-react';
 import ukMap from '../assets/uttarakhand-map.svg?raw';
+import RegistrationModal from '../components/RegistrationModal';
 import { business } from '../data/business';
 import { SNEH_PATH, SNEH_RETREATS } from '../data/goaRetreat';
 import { SNEH_INSTAGRAM, UK_PATH, UK_PDF, UK_WHATSAPP_URL, ukPricing, ukRetreat, ukStops, type UkPhoto } from '../data/uttarakhandRetreat';
@@ -13,8 +14,8 @@ import imageSizes from '../data/imageSizes.json';
 
 // Sneh Retreats: Uttarakhand Retreat page, built from the itinerary PDF.
 // Look: warm ivory and deep forest green, thin gold accents, Cormorant Garamond
-// headings with Manrope text. Phone first. No prices anywhere: pricing isn't
-// decided yet, so the only way to book is WhatsApp or a call.
+// headings with Manrope text. Phone first. "Register" opens the Tally form in a
+// pop-up on this page; WhatsApp is the second option under it.
 
 const sizeOf = (src: string) => (imageSizes as Record<string, number[]>)[src] ?? [];
 
@@ -57,25 +58,44 @@ function Img({ photo, sizes = '100vw', className = '', eager = false, lazy = tru
 
 const BTN = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-manrope text-[14px] font-semibold tracking-wide transition-colors';
 
-function WhatsAppButton({ where, light = false, className = '' }: { where: string; light?: boolean; className?: string }) {
+/** Main button: opens the registration form on this page. */
+function RegisterButton({ onClick, light = false, className = '' }: { onClick: () => void; light?: boolean; className?: string }) {
+    return (
+        <button type="button" onClick={onClick} className={`${BTN} ${light ? 'bg-gold text-forest hover:bg-ivory' : 'bg-forest text-ivory hover:bg-forest-soft'} ${className}`}>
+            Register <ArrowRight size={17} aria-hidden="true" />
+        </button>
+    );
+}
+
+/** Second option, always placed under Register on a dark background. */
+function WhatsAppButton({ where, className = '' }: { where: string; className?: string }) {
     return (
         <a
             href={UK_WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
             onClick={() => trackWhatsApp(where)}
-            className={`${BTN} ${light ? 'bg-gold text-forest hover:bg-ivory' : 'bg-forest text-ivory hover:bg-forest-soft'} ${className}`}
+            className={`${BTN} border border-ivory/35 text-ivory hover:border-gold hover:text-gold ${className}`}
         >
-            <MessageCircle size={17} aria-hidden="true" /> Reserve on WhatsApp
+            <MessageCircle size={17} aria-hidden="true" /> Register on WhatsApp
         </a>
     );
 }
 
+/** Register with WhatsApp under it. */
+function RegisterActions({ where, onRegister, className = '' }: { where: string; onRegister: (where: string) => void; className?: string }) {
+    return (
+        <div className={`flex w-full max-w-sm flex-col gap-3 ${className}`}>
+            <RegisterButton light onClick={() => onRegister(where)} />
+            <WhatsAppButton where={where} />
+        </div>
+    );
+}
 
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 
 /* Price, early-bird offer and an instalment picker with a progress line. */
-function PriceBlock() {
+function PriceBlock({ onRegister }: { onRegister: (where: string) => void }) {
     const P = ukPricing;
     const [early, setEarly] = useState(true);
     const [count, setCount] = useState<4 | 5>(4);
@@ -125,7 +145,7 @@ function PriceBlock() {
                     </ol>
                     <p className="mt-5 font-manrope text-[11.5px] text-ink-soft/55">Dates are a suggestion. Book with your first instalment and we’ll fix your dates together on WhatsApp.</p>
                 </div>
-                <WhatsAppButton where="price" light className="mt-8 w-full md:w-auto" />
+                <RegisterActions where="price" onRegister={onRegister} className="mt-8" />
             </div>
         </section>
     );
@@ -166,10 +186,18 @@ export default function UttarakhandRetreat() {
         setStopKey(key);
     };
 
+    // Registration form pop-up
+    const [formOpen, setFormOpen] = useState(false);
+    const openForm = (where: string) => {
+        trackPixelCustom('RegisterOpen', { content_name: 'Uttarakhand Retreat', placement: where });
+        setFormOpen(true);
+    };
+
     const r = ukRetreat;
 
     return (
         <div className="bg-ivory text-ink-soft font-manrope overflow-x-hidden pb-24 md:pb-0">
+            {formOpen && <RegistrationModal onClose={() => setFormOpen(false)} />}
             {stop && (
                 <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="stop-title">
                     <div className="absolute inset-0 bg-forest/75 backdrop-blur-sm" onClick={() => setStopKey(null)}></div>
@@ -229,18 +257,16 @@ export default function UttarakhandRetreat() {
                         <span aria-hidden="true" className="h-4 w-px bg-ivory/30"></span>
                         <span>{r.length}</span>
                     </div>
-                    <div className="mt-9 flex flex-col sm:flex-row gap-3">
-                        <WhatsAppButton where="hero" light />
-                        <a
-                            href={UK_PDF}
-                            target="_blank"
-                            rel="noopener"
-                            onClick={() => trackPdf('hero')}
-                            className={`${BTN} border border-ivory/35 text-ivory hover:border-gold hover:text-gold`}
-                        >
-                            <Download size={17} aria-hidden="true" /> Download itinerary (PDF)
-                        </a>
-                    </div>
+                    <RegisterActions where="hero" onRegister={openForm} className="mt-9" />
+                    <a
+                        href={UK_PDF}
+                        target="_blank"
+                        rel="noopener"
+                        onClick={() => trackPdf('hero')}
+                        className="mt-3 inline-flex min-h-11 max-w-sm items-center justify-center gap-2 font-manrope text-[13.5px] text-ivory/75 hover:text-gold"
+                    >
+                        <Download size={15} aria-hidden="true" /> Download itinerary (PDF)
+                    </a>
                 </div>
             </section>
 
@@ -306,7 +332,7 @@ export default function UttarakhandRetreat() {
                 </div>
             </section>
 
-            <PriceBlock />
+            <PriceBlock onRegister={openForm} />
 
             {/* Daily practice */}
             <section className="bg-forest text-ivory px-4 md:px-6 py-16 md:py-24">
@@ -400,12 +426,7 @@ export default function UttarakhandRetreat() {
                 <div className="px-6 pt-4 pb-16 md:pb-24 text-center">
                     <p className="font-cormorant italic text-[2.4rem] md:text-5xl leading-tight">Questions? Call or WhatsApp</p>
                     <a href={business.phoneHref} onClick={() => trackCall('closing number')} className="mt-2 inline-block font-manrope text-xl font-semibold tracking-wide text-gold">88267 62234</a>
-                    <div className="mt-8 flex flex-col sm:flex-row sm:justify-center gap-3 max-w-md sm:max-w-none mx-auto">
-                        <WhatsAppButton where="closing" light />
-                        <a href={business.phoneHref} onClick={() => trackCall('closing')} className={`${BTN} border border-ivory/35 text-ivory hover:border-gold hover:text-gold`}>
-                            <Phone size={17} aria-hidden="true" /> Call 88267 62234
-                        </a>
-                    </div>
+                    <RegisterActions where="closing" onRegister={openForm} className="mt-8 mx-auto" />
                     <div className="mt-6 flex flex-col sm:flex-row sm:justify-center items-center gap-x-8 gap-y-3 text-[14px]">
                         <a href={SNEH_INSTAGRAM} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center text-ivory/75 hover:text-gold">@snehretreats</a>
                         <a href={UK_PDF} target="_blank" rel="noopener" onClick={() => trackPdf('closing')} className="min-h-11 inline-flex items-center gap-2 text-ivory/75 hover:text-gold">
@@ -421,15 +442,24 @@ export default function UttarakhandRetreat() {
                 aria-hidden={!showBar}
             >
                 <div className="flex gap-2.5">
+                    <button
+                        type="button"
+                        tabIndex={showBar ? 0 : -1}
+                        onClick={() => openForm('sticky bar')}
+                        className={`${BTN} flex-1 bg-forest text-ivory px-4`}
+                    >
+                        Register <ArrowRight size={17} aria-hidden="true" />
+                    </button>
                     <a
                         href={UK_WHATSAPP_URL}
                         target="_blank"
                         rel="noreferrer"
                         tabIndex={showBar ? 0 : -1}
                         onClick={() => trackWhatsApp('sticky bar')}
-                        className={`${BTN} flex-1 bg-forest text-ivory px-4`}
+                        aria-label="Register on WhatsApp"
+                        className="size-12 shrink-0 rounded-full border border-forest/25 flex items-center justify-center text-forest"
                     >
-                        <MessageCircle size={17} aria-hidden="true" /> Reserve on WhatsApp
+                        <MessageCircle size={19} aria-hidden="true" />
                     </a>
                     <a
                         href={business.phoneHref}
