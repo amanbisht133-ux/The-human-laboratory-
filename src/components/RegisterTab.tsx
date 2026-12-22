@@ -25,7 +25,7 @@ export default function RegisterTab({ heroRef, onRegister }: { heroRef: RefObjec
     useEffect(() => {
         if (!open) return;
         const from = window.scrollY;
-        const onScroll = () => { if (Math.abs(window.scrollY - from) > 420) setOpen(false); };
+        const onScroll = () => { if (Math.abs(window.scrollY - from) > 240) setOpen(false); };
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, [open]);
@@ -40,19 +40,19 @@ export default function RegisterTab({ heroRef, onRegister }: { heroRef: RefObjec
                 onClick={toggle}
                 aria-expanded={open}
                 inert={open}
-                className={`fixed right-0 top-[56%] z-50 flex h-36 w-10 -translate-y-1/2 items-center justify-center rounded-l-2xl bg-gold text-forest shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-1 ring-ivory/50 transition-[transform,opacity] duration-500 ${open ? 'translate-x-2 opacity-0' : ''}`}
+                className={`fixed right-0 top-[64%] z-50 flex h-36 w-10 -translate-y-1/2 items-center justify-center rounded-l-2xl bg-gold text-forest shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-1 ring-ivory/50 transition-[transform,opacity] duration-500 ${open ? 'translate-x-2 opacity-0' : ''}`}
             >
                 <span className="rotate-180 text-[13px] font-bold tracking-[0.08em] [writing-mode:vertical-rl]">Register here</span>
             </button>
 
             <div
                 inert={!open}
-                className={`fixed right-3 top-[56%] z-50 w-[15.5rem] -translate-y-1/2 rounded-[1.5rem] border border-gold/50 bg-ivory p-5 text-ink-soft shadow-[0_24px_60px_-16px_rgba(0,0,0,0.6)] transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'}`}
+                className={`fixed right-3 top-[64%] z-50 w-[15.5rem] -translate-y-1/2 rounded-[1.5rem] border border-gold/50 bg-ivory p-5 text-ink-soft shadow-[0_24px_60px_-16px_rgba(0,0,0,0.6)] transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'}`}
             >
                 <button type="button" onClick={toggle} aria-label="Close" className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full text-ink-soft/55 hover:text-forest">
                     <X size={17} />
                 </button>
-                <p className="pr-8 font-cormorant text-[1.65rem] font-medium leading-[1.05] text-forest">Come to the mountains with us</p>
+                <p className="pr-8 font-cormorant text-[1.65rem] font-medium leading-[1.05] text-forest">Join us in the mountains</p>
                 <p className="mt-1.5 text-[12.5px] text-ink-soft/65">{ukRetreat.dates}</p>
                 <button
                     type="button"

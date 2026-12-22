@@ -148,7 +148,7 @@ export default function UttarakhandRetreat() {
                         <span className="rounded-full border border-gold/60 px-3 py-1 font-manrope text-[10.5px] font-semibold uppercase tracking-[0.22em] text-gold">Upcoming</span>
                         <span className="font-manrope text-[13px] text-ivory/65">{SNEH_RETREATS}</span>
                     </div>
-                    <h1 className="mt-4 font-cormorant font-medium text-[11.6vw] sm:text-[3.6rem] md:text-[5.2rem] leading-[0.95]">{r.name}</h1>
+                    <h1 className="mt-4 font-cormorant font-medium text-[10.2vw] sm:text-[3.6rem] md:text-[5.2rem] leading-[0.95]">{r.name}</h1>
                     <p className="mt-2 font-cormorant italic text-[1.35rem] md:mt-4 md:text-2xl text-gold">{r.places}</p>
                     <div className="mt-4 md:mt-6 flex items-center gap-4 font-manrope text-[14px] text-ivory/85">
                         <span>{r.dates}</span>
@@ -173,7 +173,7 @@ export default function UttarakhandRetreat() {
             </section>
 
             {/* The whole trip on one screen; each place opens a sheet with what happens there */}
-            <section className="bg-forest text-ivory px-3 pt-10 pb-10 md:px-6 md:py-20" id="six-days" aria-label="The journey on a map">
+            <section className="bg-forest text-ivory pt-10 pb-8 md:py-20" id="six-days" aria-label="The journey on a map">
                 <h2 className="text-center font-cormorant text-[2.6rem] font-medium leading-[1.02] md:text-6xl">The journey</h2>
                 <p className="mb-5 mt-2 text-center font-manrope text-[14px] text-ivory/70 md:mb-8">Tap a place to see what we do there.</p>
                 <UttarakhandMap />

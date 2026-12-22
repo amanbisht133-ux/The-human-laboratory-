@@ -33,7 +33,7 @@ export default function UttarakhandMap() {
     return (
         <>
             <div className="relative mx-auto aspect-[390/430] w-full max-w-[27rem]">
-                <svg viewBox="0 0 390 430" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
+                <svg viewBox="0 0 390 430" className="absolute inset-0 h-full w-full min-[28rem]:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)]" fill="none" aria-hidden="true">
                     {/* Himalayan ridges */}
                     <path d="M0 66 L42 26 L70 48 L112 8 L150 44 L186 20 L232 58 L276 30 L322 66 L356 44 L390 70 V170 H0Z" fill="#1e4038" opacity=".55" />
                     <path d="M0 112 L52 74 L96 104 L150 66 L208 110 L262 80 L318 118 L390 88 V190 H0Z" fill="#1e4038" opacity=".5" />
