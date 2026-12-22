@@ -352,3 +352,18 @@ body::after {
 .rm-stop { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rm-stop:focus-visible { outline: 2px solid var(--color-rust); outline-offset: 4px; }
 .rm-stop:active { opacity: 0.75; }
+
+/* Uttarakhand map: gold light breathing behind each place, so it reads as tappable */
+.place-glow {
+  background: radial-gradient(circle, rgb(255 214 140 / 0.95) 45%, rgb(201 164 106 / 0.55) 62%, transparent 72%);
+  filter: blur(5px);
+  opacity: 0.1;
+  animation: place-glow 2.4s ease-in-out infinite;
+}
+@keyframes place-glow {
+  0%, 100% { opacity: 0.1; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .place-glow { animation: none; opacity: 0.6; }
+}

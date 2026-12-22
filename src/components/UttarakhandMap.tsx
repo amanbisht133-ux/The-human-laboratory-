@@ -69,7 +69,8 @@ export default function UttarakhandMap() {
                         style={{ left: `${(p.x / 390) * 100}%`, top: `${(p.y / 430) * 100}%` }}
                         className="group absolute h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                     >
-                        <span className="block h-full w-full rounded-full border border-gold/70 bg-forest p-1 transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
+                        <span aria-hidden="true" className="place-glow absolute -inset-3 rounded-full" style={{ animationDelay: `${i * 0.35}s` }}></span>
+                        <span className="relative block h-full w-full rounded-full border border-gold/70 bg-forest p-1 transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
                             <img src={p.thumb} alt="" loading="lazy" className="h-full w-full rounded-full object-cover" />
                         </span>
                         <span className="absolute -left-0.5 -top-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-gold font-manrope text-[11px] font-bold text-forest">{i + 1}</span>
