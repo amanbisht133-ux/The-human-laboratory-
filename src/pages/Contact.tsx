@@ -88,7 +88,7 @@ export default function Contact() {
                     <div className="glass rounded-3xl p-6 md:p-8 reveal">
                         <h2 className="font-condensed uppercase text-3xl tracking-wide">Kids batches</h2>
                         <p className="mt-3 text-white/75">
-                            Weekdays {BATCH_TIMINGS['Kids Batch']['Weekday'].join(' and ')}; weekends {BATCH_TIMINGS['Kids Batch']['Weekend'].join(', ')}.
+                            Weekdays {BATCH_TIMINGS['Kids Batch']['Weekday'].join(', ')}; weekends {BATCH_TIMINGS['Kids Batch']['Weekend'].join(', ')}.
                         </p>
                     </div>
                     <div className="glass rounded-3xl p-6 md:p-8 reveal">

@@ -93,7 +93,7 @@ Name → Email → Phone (10 digits) → Batch → Duration → Timing (skipped 
 ### Timings (`BATCH_TIMINGS`, grouped as `{ heading: slots[] }`)
 - Weekday Batch: Morning 6:30–9:30 AM (3 × 1 h), Evening 6–9 PM (3 × 1 h)
 - Weekend: Morning 8:30–10:00 AM (1.5 h) and 10–11 AM (1 h); Evening 5:30–7:00 PM (1.5 h) and 7–8 PM (1 h)
-- Kids Batch: Weekday 5–6 and 6–7 PM, Weekend 7:30–8:30 and 8:30–9:30 AM
+- Kids Batch: Weekday 4–5, 5–6 and 6–7 PM, Weekend 8–9 and 9–10 AM
 - A 1-hour weekend slot is ₹4,444/month (`WEEKEND_ONE_HOUR_MONTHLY`, applied by `getPrice()`). 1.5-hour slots use the Weekend tier.
 - Weekly focus (`WEEKLY_SCHEDULE`): Mon push & pull · Tue legs & core · Wed skills & upper body · Thu full-body endurance · Fri skills / upper body
 
@@ -140,7 +140,7 @@ Shared components in `CaliLab.tsx`: `SectionHeading`, `Accordion`, `FeatureCard`
 - Address: Kondapur Road, Kondapur, New Hafeezpet, Raghavendra Colony, Gachibowli, Hyderabad, Telangana 500084, India
 - Geo: 17.4731247, 78.3641366. Nearby (not our address): HITEC City, Gachibowli, Madhapur
 - Phone/WhatsApp: +91 88267 62234 · Email: Calisthenicslabindia@gmail.com
-- Hours: Mon–Fri 6:30–9:30 AM and 6:00–9:00 PM; Sat–Sun 8:30–11:00 AM and 5:30–8:00 PM. Kids weekday batches start at 5 PM.
+- Hours: Mon–Fri 6:30–9:30 AM and 6:00–9:00 PM; Sat–Sun 8:30–11:00 AM and 5:30–8:00 PM. Kids weekday batches start at 4 PM.
 - Yog Lab: Mon/Wed/Fri 6:30–7:30 and 7:30–8:30 AM; ₹3,333/month, ₹8,888/quarter, ₹33,333/year
 - Founder: Aman Bisht, a multiple-time national calisthenics champion who has represented India; coaching team of three
 - Instagram: `https://www.instagram.com/calisthenics.lab.india` · Google Business Profile: `https://maps.app.goo.gl/695SVZHotKEeK4zJ7`
