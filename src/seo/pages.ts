@@ -125,7 +125,7 @@ const kidsService = serviceSchema({
     id: 'kids-program',
     name: 'Kids calisthenics, gymnastics & parkour classes',
     serviceType: 'Kids fitness classes',
-    description: 'Weekend calisthenics, gymnastics and parkour classes for kids aged 3+ in Kondapur, Hyderabad, in three levels.',
+    description: 'Weekday and weekend calisthenics, gymnastics and parkour classes for kids aged 3+ in Kondapur, Hyderabad, in three levels.',
     path: '/kids-calisthenics',
     offers: [monthlyOffer('Kids batch, monthly', PRICING_TIERS['Kids Batch']['1 Month'])],
 });
@@ -244,6 +244,8 @@ const uttarakhandEventSchema = {
 };
 
 const UPDATED = '2026-11-24';
+/** Kids batch timings changed on the home, kids and contact pages. */
+const KIDS_TIMINGS_UPDATED = '2026-12-28';
 
 const corePages: PageMeta[] = [
     {
@@ -253,7 +255,7 @@ const corePages: PageMeta[] = [
         description: 'Calisthenics academy in Kondapur, Hyderabad, near HITEC City & Gachibowli. Group batches for all levels, personal coaching, kids classes and yoga.',
         h1: 'Calisthenics Academy in Kondapur, Hyderabad',
         image: '/images/cali_hero_bg.jpg',
-        lastmod: UPDATED,
+        lastmod: KIDS_TIMINGS_UPDATED,
         schemas: [localBusinessSchema, websiteSchema, groupClassesService, faqSchema(homeFaqs)],
     },
     {
@@ -263,7 +265,7 @@ const corePages: PageMeta[] = [
         description: 'Kids workout & fitness classes in Kondapur, Hyderabad: The Mighty Tribe teaches calisthenics, gymnastics & parkour to children aged 3+, in three levels.',
         h1: 'The Mighty Tribe',
         image: '/images/tmt-handstand-coaching.jpg',
-        lastmod: UPDATED,
+        lastmod: KIDS_TIMINGS_UPDATED,
         schemas: [kidsService, faqSchema(kidsFaqs), breadcrumbSchema([{ name: 'Kids Calisthenics', path: '/kids-calisthenics' }])],
     },
     {
@@ -303,7 +305,7 @@ const corePages: PageMeta[] = [
         description: 'Find Calisthenics Lab India on Kondapur Road, Hyderabad 500084. Batch hours, map, phone and WhatsApp: +91 88267 62234. Near HITEC City and Gachibowli.',
         h1: 'Contact Calisthenics Lab India',
         image: '/images/cali_hero_bg.jpg',
-        lastmod: UPDATED,
+        lastmod: KIDS_TIMINGS_UPDATED,
         schemas: [localBusinessSchema, breadcrumbSchema([{ name: 'Contact', path: '/contact' }])],
     },
     {
@@ -326,7 +328,7 @@ const postPages: PageMeta[] = blogPosts.map(post => ({
     description: post.description,
     h1: post.title,
     image: post.image.replace(/\.webp$/, '.jpg'),
-    lastmod: post.datePublished,
+    lastmod: post.dateModified ?? post.datePublished,
     schemas: [
         {
             '@context': 'https://schema.org',
@@ -335,7 +337,7 @@ const postPages: PageMeta[] = blogPosts.map(post => ({
             description: post.description,
             image: abs(post.image.replace(/\.webp$/, '.jpg')),
             datePublished: `${post.datePublished}T09:00:00+05:30`,
-            dateModified: `${post.datePublished}T09:00:00+05:30`,
+            dateModified: `${post.dateModified ?? post.datePublished}T09:00:00+05:30`,
             author: { '@type': 'Person', '@id': FOUNDER_ID, name: business.founder.name, url: abs('/about') },
             publisher: businessRef,
             mainEntityOfPage: abs(`/blog/${post.slug}`),

@@ -6,6 +6,8 @@ export type BlogPost = {
     title: string;
     description: string;
     datePublished: string;
+    /** Set when the content changes after publishing (sitemap and Article schema). */
+    dateModified?: string;
     image: string;
     imageWidth: number;
     imageHeight: number;
@@ -22,6 +24,7 @@ export const blogPosts: BlogPost[] = [
         title: 'Calisthenics in Kondapur & Gachibowli: Fees and Timings',
         description: 'Calisthenics classes near Kondapur, Gachibowli and HITEC City: batch timings, monthly fees, weekend options, kids classes and how a first session works.',
         datePublished: '2026-11-10',
+        dateModified: '2026-12-28',
         image: '/images/goa/community-5.webp',
         imageWidth: 1260,
         imageHeight: 1400,
