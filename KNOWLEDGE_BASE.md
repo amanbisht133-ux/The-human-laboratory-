@@ -122,6 +122,7 @@ Shared components in `CaliLab.tsx`: `SectionHeading`, `Accordion`, `FeatureCard`
 - `/goa-retreat` is now a recap: no Tally register button, pricing or booking section; every CTA points to the mountains waitlist. It opens from the small Strength & Stillness box (`RetreatBox.tsx`) on the home page and on `/sneh-retreats`.
 - `/sneh-retreats` (`SnehRetreats.tsx`, nav label "Sneh Retreats") is the brand page: logo, upcoming mountain retreat, one small box per past retreat, and private/corporate/family retreats with "Book a consultation" on 88267 62234. Past facilitators are named only on their own retreat's page. Add a `RetreatBox` for each new completed retreat.
 
+- **Weekend getaways (2026-12-30):** `WeekendGetaway.tsx` on `/sneh-retreats#weekend-getaways` (short link `/weekend-getaways`). Content is in `src/data/weekendGetaway.ts`. Register opens WhatsApp. Never name the property or show the price.
 - **Uttarakhand registration (2026-12-22):** on `/retreats/uttarakhand-2027`, registering lives only in the gold tab fixed to the right edge (`RegisterTab.tsx`): Tally form `laR6qX` in a pop-up (`RegistrationModal.tsx`), WhatsApp as second option, itinerary PDF and call. The journey is a one-screen map of four places (`UttarakhandMap.tsx`, `ukPlaces`).
 
 ## 4b. Goa retreat ("Strength & Stillness", 10–13 Dec 2026)

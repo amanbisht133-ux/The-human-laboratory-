@@ -354,7 +354,7 @@ const extraPages: PageMeta[] = [
         description: 'Sneh Retreats hosts yoga and calisthenics retreats in India. Next: Uttarakhand, 24–29 March 2027. We also plan private, corporate and family retreats.',
         h1: 'Sneh Retreats',
         image: '/images/sneh/mountains.jpg',
-        lastmod: '2026-12-21',
+        lastmod: '2026-12-30',
         schemas: [breadcrumbSchema([{ name: 'Sneh Retreats', path: '/sneh-retreats' }])],
     },
     {

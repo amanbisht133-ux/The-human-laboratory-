@@ -8,7 +8,9 @@ export default function Layout() {
     const location = useLocation();
 
     // Start every page at the top (SPA navigation keeps the old scroll position otherwise).
+    // A link to a section (#weekend-getaways) is left alone so the section can scroll into view.
     useEffect(() => {
+        if (window.location.hash) return;
         window.scrollTo(0, 0);
     }, [location.pathname]);
 

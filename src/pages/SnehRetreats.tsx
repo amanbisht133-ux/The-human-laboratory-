@@ -1,6 +1,7 @@
 import { Phone } from 'lucide-react';
 import RetreatBox from '../components/RetreatBox';
 import UpcomingRetreat from '../components/UpcomingRetreat';
+import WeekendGetaway from '../components/WeekendGetaway';
 import { business } from '../data/business';
 import { CUSTOM_RETREATS, CUSTOM_RETREAT_URL, SNEH_PATH } from '../data/goaRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -27,6 +28,8 @@ export default function SnehRetreats() {
             <section className="px-4 md:px-6" aria-label="Upcoming retreat">
                 <UpcomingRetreat className="max-w-5xl mx-auto" />
             </section>
+
+            <WeekendGetaway />
 
             <section className="px-4 md:px-6 pt-12 md:pt-20 pb-14 md:pb-24">
                 <div className="max-w-5xl mx-auto">
