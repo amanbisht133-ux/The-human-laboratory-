@@ -9,12 +9,11 @@ export const weekendGetaway = {
     dates: '2–3 January 2027',
     place: 'A private pool farmhouse near Hyderabad',
     activities: ['Dance night', 'Jamming', 'Mafia night', 'Board games', 'Pool time'],
-    photo: {
-        src: '/images/sneh/weekend-getaways/farmhouse.webp',
-        alt: 'Farmhouse with a lit swimming pool and a palm tree in the evening',
-        width: 1312,
-        height: 982,
-    },
+    photos: [
+        { src: '/images/sneh/weekend-getaways/pool.webp', alt: 'Farmhouse in the evening with a lit pool and a tall palm tree' },
+        { src: '/images/sneh/weekend-getaways/courtyard.webp', alt: 'Open courtyard with the pool and warm wall lights' },
+        { src: '/images/sneh/weekend-getaways/lounge.webp', alt: 'Living room with a long cream sofa and a rug' },
+    ],
 };
 
 export const WEEKEND_GETAWAY_REGISTER_URL = whatsappUrl(
