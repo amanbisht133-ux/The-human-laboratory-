@@ -58,13 +58,11 @@ function Img({ photo, sizes = '100vw', className = '', eager = false, lazy = tru
 
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 
-/* Price, early-bird offer and an instalment picker with a progress line. */
+/* Price and an instalment picker with a progress line. */
 function PriceBlock() {
     const P = ukPricing;
-    const [early, setEarly] = useState(true);
     const [count, setCount] = useState<4 | 5>(4);
-    const total = early ? P.earlyBird : P.price;
-    const each = Math.round(total / count);
+    const each = Math.round(P.price / count);
     const dates = P.plans[count];
     const chip = (on: boolean) =>
         `min-h-10 rounded-full px-4 font-manrope text-[12.5px] font-semibold transition-colors ${on ? 'bg-forest text-ivory' : 'bg-white text-forest border border-forest/15'}`;
@@ -72,25 +70,13 @@ function PriceBlock() {
         <section className="px-6 pb-16 md:pb-24" id="price" aria-label="Price and instalments">
             <div className="max-w-3xl mx-auto rounded-[1.75rem] bg-forest text-ivory p-6 md:p-10">
                 <p className="font-manrope text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">The investment</p>
-                <div className="mt-4 grid gap-5 md:grid-cols-2 md:gap-8">
-                    <div>
-                        <p className="font-cormorant text-[3rem] leading-none">{inr(P.earlyBird)}</p>
-                        <p className="mt-2 font-manrope text-[13px] text-ivory/75">Early bird · first {P.earlyBirdSeats} bookings only</p>
-                    </div>
-                    <div className="md:border-l md:border-ivory/15 md:pl-8">
-                        <p className="font-cormorant text-[2.1rem] leading-none text-ivory/80">{inr(P.price)}</p>
-                        <p className="mt-2 font-manrope text-[13px] text-ivory/60">Regular price, after the first {P.earlyBirdSeats}</p>
-                    </div>
-                </div>
+                <p className="mt-4 font-cormorant text-[3rem] leading-none">{inr(P.price)}</p>
                 <p className="mt-4 font-manrope text-[12px] text-ivory/50">Per person, twin sharing, + GST. Everything in “What’s included” is covered.</p>
 
                 <div className="mt-8 rounded-[1.25rem] bg-ivory text-ink-soft p-5 md:p-7">
                     <h3 className="font-cormorant text-[1.75rem] leading-tight text-forest">Pay in easy instalments</h3>
                     <p className="mt-1.5 font-manrope text-[13.5px] text-ink-soft/75">Split it into 4 or 5 parts. Start whenever you like; the last one is due by {P.lastInstalment}.</p>
                     <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Choose your plan">
-                        <button type="button" className={chip(early)} onClick={() => setEarly(true)}>Early bird</button>
-                        <button type="button" className={chip(!early)} onClick={() => setEarly(false)}>Regular</button>
-                        <span className="basis-full h-0" aria-hidden="true" />
                         <button type="button" className={chip(count === 4)} onClick={() => setCount(4)}>4 instalments</button>
                         <button type="button" className={chip(count === 5)} onClick={() => setCount(5)}>5 instalments</button>
                     </div>

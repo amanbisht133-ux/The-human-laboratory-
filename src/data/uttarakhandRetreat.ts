@@ -379,9 +379,7 @@ export const ukPlaces: { name: string; days: string; nights: string; intro: stri
 
 /* ---------- Price and instalments ---------- */
 export const ukPricing = {
-    price: 55000,
-    earlyBird: 52000,
-    earlyBirdSeats: 8,
+    price: 40000,
     lastInstalment: '15 March 2027',
     // Suggested dates; guests can start whenever they like, last one by 15 March.
     plans: {
