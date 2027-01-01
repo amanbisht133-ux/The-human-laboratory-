@@ -62,7 +62,6 @@ const founderSchema = {
         founder: { '@id': FOUNDER_ID },
         sameAs: [founder.community.instagram],
     },
-    subjectOf: { '@type': 'Article', headline: '#NewsBytesExclusive: Three-time national winner sells food to fund upcoming championship', url: founder.press[1].url, publisher: { '@type': 'Organization', name: 'NewsBytes' } },
 };
 
 /** The founder page is a profile of one person; this tells Google who the page is about. */
