@@ -384,6 +384,6 @@ export const ukPricing = {
     // Suggested dates; guests can start whenever they like, last one by 15 March.
     plans: {
         4: ['15 Jan', '31 Jan', '28 Feb', '15 Mar'],
-        5: ['15 Jan', '20 Jan', '10 Feb', '28 Feb', '15 Mar'],
+        5: ['15 Jan', '31 Jan', '15 Feb', '28 Feb', '15 Mar'],
     } as Record<4 | 5, string[]>,
 };
