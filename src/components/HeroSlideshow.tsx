@@ -1,6 +1,7 @@
 // Home hero background: community photos that slowly cross-fade one at a time,
 // each with a gentle zoom. Pure CSS (see .hero-slide in index.css), so it also
 // works in the prerendered HTML and needs no JavaScript.
+// Phones get lighter copies from hero/phone/ (made by scripts/phone-photos.mjs).
 const SLIDES = [
     { src: '/images/hero/street-run-crew.webp', w: 1280, h: 1600, pos: 'center 58%', alt: 'Calisthenics Lab India community after an outdoor group session in Hyderabad' },
     { src: '/images/hero/gym-group.webp', w: 1600, h: 1066, pos: 'center 62%', alt: 'Members at the Calisthenics Lab India studio in Kondapur' },
@@ -19,22 +20,27 @@ export default function HeroSlideshow() {
     return (
         <div className="absolute inset-0 overflow-hidden">
             {SLIDES.map((s, i) => (
-                <img
+                <picture
                     key={s.src}
-                    src={s.src}
-                    alt={s.alt}
-                    width={s.w}
-                    height={s.h}
-                    decoding="async"
-                    fetchPriority={i === 0 ? 'high' : 'low'}
-                    className="hero-slide absolute inset-0 w-full h-full object-cover brightness-[0.45] saturate-[0.8]"
+                    className="hero-slide absolute inset-0 block"
                     style={{
-                        objectPosition: s.pos,
                         animationDuration: `${total}s`,
                         // First slide starts already faded in; the rest follow in turn.
                         animationDelay: `${i * HERO_SLIDE_SECONDS - HERO_SLIDE_SECONDS / 4}s`,
                     }}
-                />
+                >
+                    <source media="(max-width: 640px) and (orientation: portrait)" srcSet={s.src.replace('/hero/', '/hero/phone/')} />
+                    <img
+                        src={s.src}
+                        alt={s.alt}
+                        width={s.w}
+                        height={s.h}
+                        decoding="async"
+                        fetchPriority={i === 0 ? 'high' : 'low'}
+                        className="w-full h-full object-cover brightness-[0.45] saturate-[0.8]"
+                        style={{ objectPosition: s.pos }}
+                    />
+                </picture>
             ))}
         </div>
     );

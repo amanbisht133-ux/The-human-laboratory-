@@ -279,6 +279,8 @@ export const CUSTOM_RETREATS = [
 
 // Real photos from the retreat (10–13 Dec 2026), enhanced for the web.
 const R = '/images/goa/retreat-2026';
+/** Phone-size copy (800 px, made by scripts/phone-photos.mjs) next to each full-size retreat photo. */
+export const retreatSrcSet = (src: string, width = 1200) => `${src.replace('.webp', '-800.webp')} 800w, ${src} ${width}w`;
 export const RETREAT_MOMENTS: { src: string; alt: string }[] = [
     { src: `${R}/beach-group.webp`, alt: 'Retreat group in Strength & Stillness tees on the beach' },
     { src: `${R}/sunset-workout.webp`, alt: 'Sunset calisthenics session by the sea' },

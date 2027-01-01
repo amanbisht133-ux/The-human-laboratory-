@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Plus, X } from 'lucide-react';
 import caliLogo from '../components/images/CALI@2x.webp';
-import { retreat, retreatStops, RETREAT_PATH, SNEH_RETREATS, SNEH_PATH, RETREAT_MOMENTS } from '../data/goaRetreat';
+import { retreat, retreatStops, RETREAT_PATH, SNEH_RETREATS, SNEH_PATH, RETREAT_MOMENTS, retreatSrcSet } from '../data/goaRetreat';
 import { UK_PATH } from '../data/uttarakhandRetreat';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
@@ -246,6 +246,8 @@ export default function GoaRetreat() {
                             <img
                                 key={m.src}
                                 src={m.src}
+                                srcSet={retreatSrcSet(m.src, sizeOf(m.src)[0])}
+                                sizes="(min-width: 768px) 33vw, 50vw"
                                 alt={m.alt}
                                 width={sizeOf(m.src)[0]}
                                 height={sizeOf(m.src)[1]}
