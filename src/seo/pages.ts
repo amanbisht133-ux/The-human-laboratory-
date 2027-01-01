@@ -244,8 +244,7 @@ const uttarakhandEventSchema = {
     ],
     organizer: { '@type': 'Organization', name: 'Sneh Retreats by Calisthenics Lab India', url: abs('/sneh-retreats') },
     offers: [
-        { '@type': 'Offer', name: 'Early bird (first 8 bookings)', price: 52000, priceCurrency: 'INR', availability: 'https://schema.org/LimitedAvailability', url: abs('/retreats/uttarakhand-2027') },
-        { '@type': 'Offer', name: 'Regular', price: 55000, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: abs('/retreats/uttarakhand-2027') },
+        { '@type': 'Offer', name: 'Per person, twin sharing', price: 40000, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: abs('/retreats/uttarakhand-2027') },
     ],
 };
 
@@ -370,7 +369,7 @@ const extraPages: PageMeta[] = [
         description: 'Six days of yoga, calisthenics and breathwork by the Ganga and in the Himalayas: Rishikesh, Mussoorie and Dehradun, 24–29 March 2027. WhatsApp to reserve.',
         h1: 'Uttarakhand Retreat',
         image: '/images/sneh/uttarakhand-2027/og.jpg',
-        lastmod: '2026-12-21',
+        lastmod: '2027-01-01',
         schemas: [uttarakhandEventSchema, breadcrumbSchema([{ name: 'Sneh Retreats', path: '/sneh-retreats' }, { name: 'Uttarakhand Retreat', path: '/retreats/uttarakhand-2027' }])],
     },
     {
