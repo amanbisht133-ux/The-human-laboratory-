@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { retreat, RETREAT_PATH } from '../data/goaRetreat';
+import { retreat, RETREAT_PATH, retreatSrcSet } from '../data/goaRetreat';
 
 /** Small closed box for a past retreat. Everything about it (photos, facilitators, schedule) opens on its own page. */
 export default function RetreatBox({ className = '' }: { className?: string }) {
@@ -12,6 +12,8 @@ export default function RetreatBox({ className = '' }: { className?: string }) {
             <div className="relative w-[38%] max-w-64 shrink-0 min-h-40 md:min-h-48 overflow-hidden">
                 <img
                     src="/images/goa/retreat-2026/beach-group.webp"
+                    srcSet={retreatSrcSet('/images/goa/retreat-2026/beach-group.webp')}
+                    sizes="260px"
                     alt="Strength & Stillness retreat group on the beach in Goa"
                     width="1200"
                     height="1600"
