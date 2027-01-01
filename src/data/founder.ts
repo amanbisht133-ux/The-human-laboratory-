@@ -35,6 +35,7 @@ export const founder = {
         answer: 'Aman Bisht founded Hyderabad Calisthenics, the city\'s first calisthenics community. It began with a meetup of five to ten people, and events now bring together 40 to 50.',
     },
     press: [
+        { outlet: 'The Times of India', when: 'Hyderabad', title: 'How calisthenics is changing the way Hyderabad works out', note: 'Read the article', url: 'https://timesofindia.indiatimes.com/entertainment/events/hyderabad/how-calisthenics-is-changing-the-way-hyderabad-works-out/amp_articleshow/129554729.cms' },
         { outlet: 'Hyderabad Times', when: 'March 2026', title: 'Leverage Over Load', note: 'On calisthenics in the city, shared with Hyderabad Calisthenics on Instagram', url: 'https://www.instagram.com/p/DV2xqSyDCv3/' },
     ],
     awards: [
