@@ -50,12 +50,19 @@ const founderSchema = {
     knowsAbout: ['Calisthenics', 'Street workout', 'Freestyle calisthenics', 'Bodyweight strength training', 'Calisthenics coaching'],
     award: founder.awards,
     // The same person's profile on the sister academy's site
-    sameAs: [founder.instagram, 'https://www.indiancalisthenicsschool.com/aman-bisht'],
+    sameAs: [founder.instagram, founder.linkedin, 'https://www.indiancalisthenicsschool.com/aman-bisht'],
     worksFor: [
         { '@id': BUSINESS_ID },
         { '@type': 'SportsActivityLocation', name: 'Indian Calisthenics School', url: 'https://www.indiancalisthenicsschool.com/' },
     ],
-    memberOf: { '@type': 'Organization', name: 'Hyderabad Calisthenics', sameAs: ['https://www.instagram.com/hyderabad.calisthenics/'] },
+    memberOf: {
+        '@type': 'Organization',
+        name: founder.community.name,
+        description: 'The first calisthenics community in Hyderabad, founded by Aman Bisht.',
+        founder: { '@id': FOUNDER_ID },
+        sameAs: [founder.community.instagram],
+    },
+    subjectOf: { '@type': 'Article', headline: '#NewsBytesExclusive: Three-time national winner sells food to fund upcoming championship', url: founder.press[1].url, publisher: { '@type': 'Organization', name: 'NewsBytes' } },
 };
 
 /** The founder page is a profile of one person; this tells Google who the page is about. */
@@ -63,7 +70,7 @@ const founderProfileSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     dateCreated: '2026-11-10T00:00:00+05:30',
-    dateModified: '2026-11-11T00:00:00+05:30',
+    dateModified: '2027-01-01T00:00:00+05:30',
     mainEntity: founderSchema,
 };
 
@@ -292,10 +299,10 @@ const corePages: PageMeta[] = [
         path: founder.path,
         name: 'Aman Bisht',
         title: 'Aman Bisht | Calisthenics Athlete & Coach, Hyderabad',
-        description: 'Aman Bisht is a national calisthenics champion who has represented India three times, and the founder of Hyderabad Calisthenics and two academies.',
+        description: 'Aman Bisht founded Hyderabad Calisthenics, the city\'s first calisthenics community, and two academies. He has represented India three times.',
         h1: 'Aman Bisht',
         image: '/images/goa/aman.jpg',
-        lastmod: UPDATED,
+        lastmod: '2027-01-01',
         schemas: [founderProfileSchema, breadcrumbSchema([{ name: 'About', path: '/about' }, { name: 'Aman Bisht', path: founder.path }])],
     },
     {

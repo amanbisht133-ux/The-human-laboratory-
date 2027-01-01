@@ -88,6 +88,12 @@ export default function Founder() {
                         <Photo src="/images/founder/aman-start-flag.webp" alt="Aman Bisht flagging off a Hyderabad Calisthenics community run" w={1600} h={2000} pos="center 40%" ratio="aspect-[4/5] sm:aspect-[3/2]" />
                     </section>
 
+                    <section className="mt-14 glass edge-ember rounded-3xl p-6 md:p-8 reveal" aria-labelledby="first-community">
+                        <h2 id="first-community" className="font-semibold text-xl md:text-2xl leading-snug">{founder.community.question}</h2>
+                        <p className="mt-3 text-white/80 leading-relaxed md:text-lg">{founder.community.answer}</p>
+                        <a href={founder.community.instagram} target="_blank" rel="noopener" className="inline-block mt-3 py-2 text-brand-orange underline underline-offset-4">See Hyderabad Calisthenics on Instagram</a>
+                    </section>
+
                     <section className="mt-14">
                         <h2 className={H2}>Competing for <span className="ember-text">India</span></h2>
                         <p className={P}>Aman has worn the India jersey three times and won the national title more than once.</p>
@@ -120,6 +126,21 @@ export default function Founder() {
                     </section>
 
                     <section className="mt-14">
+                        <h2 className={H2}>In the <span className="ember-text">press</span></h2>
+                        <ul className="mt-6 space-y-3">
+                            {founder.press.map(item => (
+                                <li key={item.url}>
+                                    <a href={item.url} target="_blank" rel="noopener" className="block glass rounded-2xl p-5 hover:border-brand-orange/40 transition-colors reveal">
+                                        <p className="ember-text font-bold uppercase tracking-widest text-xs">{item.outlet} · {item.when}</p>
+                                        <p className="mt-2 font-semibold text-white">{item.title}</p>
+                                        <p className="mt-1 text-sm text-white/70 leading-relaxed">{item.note}</p>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+
+                    <section className="mt-14">
                         <h2 className={H2}>Two academies in <span className="ember-text">Hyderabad</span></h2>
                         <p className={P}>The community needed a place to train properly, so Aman built two.</p>
                         <div className="mt-6 grid sm:grid-cols-2 gap-4">
@@ -140,7 +161,9 @@ export default function Founder() {
                         <p className="font-condensed uppercase text-3xl md:text-4xl tracking-wide">Train with Aman's team</p>
                         <p className="mt-3 text-white/70">
                             For workshops, events and media, message us on WhatsApp. You can also follow Aman on{' '}
-                            <a href={founder.instagram} target="_blank" rel="noopener me" className="text-brand-orange underline underline-offset-4">Instagram</a>.
+                            <a href={founder.instagram} target="_blank" rel="noopener me" className="text-brand-orange underline underline-offset-4">Instagram</a>{' '}
+                            and{' '}
+                            <a href={founder.linkedin} target="_blank" rel="noopener me" className="text-brand-orange underline underline-offset-4">LinkedIn</a>.
                         </p>
                         <ContactButtons message="Hi! I read about Aman Bisht and would like to get in touch." className="mt-6 justify-center" />
                     </aside>
