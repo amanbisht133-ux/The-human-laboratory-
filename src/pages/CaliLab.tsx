@@ -754,6 +754,10 @@ export default function CaliLab() {
                         <div className="reveal">
                             <FaqList faqs={homeFaqs} />
                         </div>
+                        <p className="mt-8 text-white/70 reveal">
+                            New to calisthenics? Read{' '}
+                            <Link to="/blog/first-calisthenics-class-kondapur" className="text-brand-orange underline underline-offset-4">what to expect in your first class</Link>.
+                        </p>
                     </div>
                 </section>
             </div>

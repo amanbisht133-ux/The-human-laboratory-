@@ -20,6 +20,86 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
     {
+        slug: 'first-calisthenics-class-kondapur',
+        title: 'Your First Calisthenics Class in Kondapur: What to Expect',
+        description: 'Joining a calisthenics class near Kondapur or Gachibowli? What happens in the first hour, what to wear, which batch to pick and how the free demo works.',
+        datePublished: '2027-01-02',
+        image: '/images/hero/gym-group.webp',
+        imageWidth: 1600,
+        imageHeight: 1066,
+        imageAlt: 'Members of different ages and levels after a group class at Calisthenics Lab India, Kondapur',
+        intro: 'You do not need to be strong, flexible or experienced to join a calisthenics class. Your first session at Calisthenics Lab India in Kondapur is a warm-up, strength and skill work at your level, then a cool-down, and it is free on any weekday. Here is how to prepare and what the hour looks like.',
+        sections: [
+            {
+                heading: 'Before you come',
+                list: [
+                    'Wear clothes you can stretch, squat and hang in. A T-shirt and track pants or shorts are fine.',
+                    'Bring a bottle of water and a small towel.',
+                    'Keep your last big meal 2–3 hours before class. A light snack closer to the time is fine.',
+                    'Take off rings and bracelets before you hold the bar.',
+                    'If you have an injury or a medical condition, check with your doctor first and tell the coach before class starts.',
+                ],
+            },
+            {
+                heading: 'What happens in the class',
+                list: [
+                    'Warm-up: gets your wrists, shoulders, hips and core ready.',
+                    'Strength and skill work: push, pull, legs or core, depending on the day, in a version that suits you.',
+                    'Cool-down: easy stretching before you leave.',
+                ],
+            },
+            {
+                heading: 'If you cannot do a push-up or pull-up yet',
+                paragraphs: [
+                    'Most beginners cannot, and the class is built for that. Every exercise has an easier version: push-ups with your hands on a raised surface, rows instead of pull-ups, and short hangs to build your grip. Two coaches assist every group session, so you can ask for an easier or harder version at any time.',
+                ],
+            },
+            {
+                heading: 'Which weekday to pick',
+                paragraphs: ['Each weekday has its own focus. Any of them works for a first class.'],
+                list: [
+                    'Monday: upper body push and pull',
+                    'Tuesday: legs and core',
+                    'Wednesday: skills and upper body',
+                    'Thursday: full body endurance',
+                    'Friday: skills and upper body',
+                ],
+            },
+            {
+                heading: 'Which batch to pick',
+                list: [
+                    'Before work: 6:30, 7:30 or 8:30 AM, Monday to Friday',
+                    'After work: 6:00, 7:00 or 8:00 PM, Monday to Friday',
+                    'Weekends only: 8:30 or 10:00 AM, and 5:30 or 7:00 PM, Saturday and Sunday',
+                ],
+            },
+            {
+                heading: 'What the first class costs',
+                paragraphs: [
+                    'Nothing, if you come on a weekday: the demo is free in any batch slot from Monday to Friday. A weekend demo is ₹800, adjusted in your package when you join. After that, weekday batches are ₹7,777 a month, and weekend batches are ₹4,444 or ₹5,555 a month depending on the slot.',
+                ],
+            },
+            {
+                heading: 'The day after',
+                paragraphs: [
+                    'Some muscle soreness for a day or two is normal when you are new. Walk, drink water, sleep well, and come back for the next session. Sharp pain or pain in a joint is different: stop, tell your coach, and see a doctor if it does not settle.',
+                ],
+            },
+            {
+                heading: 'How to find us',
+                paragraphs: [
+                    'Calisthenics Lab India is on Kondapur Road, Kondapur, New Hafeezpet, Raghavendra Colony, Gachibowli, Hyderabad 500084, near HITEC City and Gachibowli. The map is on our contact page. Send us a WhatsApp message with the day and slot you want, and we will expect you.',
+                ],
+            },
+        ],
+        cta: { text: 'Pick a weekday and try your first class free.', to: '/', label: 'See batches and book' },
+        related: [
+            { to: '/contact', label: 'Map, address and batch hours' },
+            { to: '/blog/calisthenics-kondapur-gachibowli', label: 'Calisthenics in Kondapur & Gachibowli: fees and timings' },
+            { to: '/blog/calisthenics-for-beginners', label: 'Calisthenics for beginners: where to start' },
+        ],
+    },
+    {
         slug: 'calisthenics-kondapur-gachibowli',
         title: 'Calisthenics in Kondapur & Gachibowli: Fees and Timings',
         description: 'Calisthenics classes near Kondapur, Gachibowli and HITEC City: batch timings, monthly fees, weekend options, kids classes and how a first session works.',
@@ -238,6 +318,7 @@ export const blogPosts: BlogPost[] = [
         related: [
             { to: '/', label: 'Adult calisthenics batches in Kondapur' },
             { to: '/kids-calisthenics', label: 'Kids calisthenics, gymnastics & parkour' },
+            { to: '/blog/first-calisthenics-class-kondapur', label: 'Your first calisthenics class in Kondapur: what to expect' },
             { to: '/blog/how-to-do-your-first-pull-up', label: 'How to do your first pull-up' },
         ],
     },
