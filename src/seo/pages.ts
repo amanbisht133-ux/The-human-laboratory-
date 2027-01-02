@@ -320,7 +320,7 @@ const corePages: PageMeta[] = [
         description: 'Calisthenics guides from our coaches in Hyderabad: your first pull-up, where beginners should start, and how calisthenics compares with the gym.',
         h1: 'Calisthenics Blog',
         image: '/images/goa/move.jpg',
-        lastmod: UPDATED,
+        lastmod: blogPosts.map(p => p.dateModified ?? p.datePublished).sort().at(-1)!,
         schemas: [breadcrumbSchema([{ name: 'Blog', path: '/blog' }])],
     },
 ];
